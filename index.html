@@ -23,14 +23,15 @@
       --line: #f0dfc0;
       --green: #376943;
       --shadow: 0 16px 42px rgba(112, 52, 18, .12);
+      --header-height: 68px;
       font-family: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
       color: var(--ink);
       font-synthesis: none;
       text-rendering: optimizeLegibility;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
-    body { margin: 0; min-width: 320px; background: var(--cream); }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 14px); }
+    body { margin: 0; min-width: 0; background: var(--cream); }
     button, input, select { font: inherit; }
     button, a, summary { -webkit-tap-highlight-color: transparent; }
     button { cursor: pointer; }
@@ -39,24 +40,63 @@
     }
     a { color: inherit; }
     .wrap { width: min(1190px, calc(100% - 44px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; z-index: 30; top: 0; min-height: var(--header-height);
+      border-bottom: 1px solid rgba(226, 205, 166, .72);
+      background: rgba(255, 253, 247, .93); box-shadow: 0 5px 20px rgba(105, 61, 27, .08);
+      backdrop-filter: blur(14px);
+    }
+    .site-nav {
+      position: relative; display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; min-height: var(--header-height);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--red-dark); text-decoration: none; flex: 0 0 auto; }
+    .brand-mark {
+      position: relative; display: grid; place-items: center; width: 42px; height: 40px;
+      padding-top: 5px; border: 1px solid #e8ba62; border-radius: 9px;
+      color: #ffdf83; background: linear-gradient(145deg, #dd3b36, #a91620);
+      box-shadow: 0 3px 8px rgba(153, 35, 29, .2); font-size: 10px; font-weight: 800;
+    }
+    .brand-mark:before { position: absolute; content: ""; left: 0; right: 0; top: 8px; height: 2px; background: #ffe5a0; opacity: .8; }
+    .brand-copy { display: grid; gap: 1px; }
+    .brand-copy strong { font-size: 15px; line-height: 1.1; }
+    .brand-copy small { color: #967557; font-size: 9px; white-space: nowrap; }
+    .primary-nav { display: flex; align-items: center; gap: 3px; }
+    .nav-link {
+      position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 39px;
+      padding: 0 10px; border: 0; border-radius: 9px; color: #654536; background: transparent;
+      font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap;
+      transition: color .18s, background .18s;
+    }
+    .nav-link:hover { color: var(--red-dark); background: #fff3df; }
+    .nav-link.active { color: var(--red-dark); font-weight: 800; }
+    .nav-link.active:after { position: absolute; content: ""; left: 11px; right: 11px; bottom: 1px; height: 2px; border-radius: 2px; background: #c62828; }
+    .nav-link-disabled { cursor: not-allowed; color: #9c8976; }
+    .nav-soon { padding: 2px 5px; border-radius: 99px; color: #946a2b; background: #fff0cc; font-size: 8px; font-weight: 700; }
+    .nav-more { position: relative; }
+    .nav-more summary { display: inline-flex; align-items: center; gap: 5px; min-height: 39px; padding: 0 10px; border-radius: 9px; color: #654536; font-size: 12px; font-weight: 600; cursor: pointer; list-style: none; white-space: nowrap; }
+    .nav-more summary::-webkit-details-marker { display: none; }
+    .nav-more summary:after { content: "⌄"; color: #9a6f42; font-size: 12px; }
+    .nav-more[open] summary, .nav-more summary:hover { color: var(--red-dark); background: #fff3df; }
+    .nav-dropdown {
+      position: absolute; z-index: 35; top: calc(100% + 7px); right: 0; display: grid;
+      min-width: 190px; padding: 6px; border: 1px solid #ecd7ad; border-radius: 12px;
+      background: #fffdf7; box-shadow: 0 12px 26px rgba(92, 54, 25, .16);
+    }
+    .nav-dropdown a { padding: 10px 11px; border-radius: 8px; color: #654536; font-size: 12px; text-decoration: none; }
+    .nav-dropdown a:hover { color: var(--red-dark); background: #fff3df; }
+    .mobile-nav-toggle { display: none; place-items: center; width: 40px; height: 40px; border: 1px solid #e6d3b1; border-radius: 10px; color: var(--red-dark); background: #fffaf0; font-size: 20px; }
     .season {
-      position: relative; isolation: isolate; overflow: hidden; min-height: 100vh;
+      position: relative; isolation: isolate; overflow: hidden; min-height: calc(100vh - var(--header-height));
       background:
         linear-gradient(rgba(255,250,235,.1), rgba(255,248,230,.1)),
-        url("assets/tet-spring-background.png?v=2") center / auto 100% no-repeat,
+        url("assets/tet-spring-background.png?v=2") center / cover no-repeat,
         linear-gradient(180deg, #f8dca8 0%, #fff0c8 34%, #fff6df 72%, #f6dfb4 100%);
     }
     .season:before {
       position: absolute; z-index: -1; content: ""; width: 540px; height: 540px; border-radius: 50%;
       background: radial-gradient(circle, rgba(255,255,229,.95) 0, rgba(255,218,122,.35) 42%, transparent 72%);
       left: 50%; top: 110px; transform: translateX(-50%); pointer-events: none;
-    }
-    .season:after {
-      position: absolute; z-index: -2; content: ""; inset: -24px;
-      background: url("assets/tet-spring-background.png?v=2") center / cover no-repeat;
-      filter: blur(20px) saturate(.9); opacity: .46; pointer-events: none;
-      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 16%, transparent 28%, transparent 72%, #000 84%, #000 100%);
-      mask-image: linear-gradient(90deg, #000 0%, #000 16%, transparent 28%, transparent 72%, #000 84%, #000 100%);
     }
     .roof {
       position: absolute; z-index: -1; width: min(45vw, 610px); height: 350px; top: 0;
@@ -73,7 +113,7 @@
     @keyframes lantern-sway { 0%,100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
     .petal-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
     .hero {
-      position: relative; z-index: 2; width: min(820px, 100%); margin: 0 auto; padding: 151px 15px 47px;
+      position: relative; z-index: 2; width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 112px 0 42px;
       text-align: center; display: flex; flex-direction: column; align-items: center;
     }
     .hero-script { margin: 0; color: #69402b; font: 600 clamp(26px, 3.2vw, 41px)/1.2 "Dancing Script", "Brush Script MT", cursive; }
@@ -82,19 +122,20 @@
     .season-ribbon { display: flex; align-items: center; gap: 10px; color: #b8862c; font-size: 11px; letter-spacing: .16em; font-weight: 700; text-transform: uppercase; margin: 6px 0 15px; }
     .season-ribbon:before, .season-ribbon:after { content: ""; width: 32px; height: 1px; background: #d6aa59; }
     .date-card {
-      position: relative; z-index: 4; width: min(580px, 100%); padding: 16px 20px 14px; border: 1px solid #e9cd8e; border-radius: 17px;
+      position: relative; z-index: 4; width: min(650px, 100%); padding: 19px 24px 17px; border: 1px solid #e9cd8e; border-radius: 17px;
       background: rgba(255,253,246,.88); box-shadow: 0 8px 26px rgba(145,91,36,.12); backdrop-filter: blur(8px);
     }
-    .date-card h2 { margin: 0 0 8px; color: #b6222a; font-size: 14px; font-style: italic; font-weight: 700; }
-    .date-card p { margin: 5px 0; color: #725645; font-size: 12px; }
-    .date-card .days-line { color: #bc3026; font-size: 13px; font-weight: 700; margin-top: 9px; }
-    .countdown-editor { position: relative; z-index: 5; margin-top: 11px; }
+    .date-card h2 { margin: 0 0 9px; color: #b6222a; font-size: 16px; font-style: italic; font-weight: 700; }
+    .date-card p { margin: 6px 0; color: #684c3d; font-size: 13px; line-height: 1.6; }
+    .date-card .days-line { color: #bc3026; font-size: 14px; font-weight: 800; margin-top: 10px; }
+    .countdown-editor { position: relative; z-index: 5; margin-top: 13px; }
     .countdown-editor-trigger {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 29px; padding: 0 10px;
-      border: 1px solid #e8cc8c; border-radius: 999px; color: #a52c2b; background: rgba(255,255,255,.72);
-      font-size: 10px; font-weight: 700; cursor: pointer; list-style: none;
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
+      border: 1px solid #dcb967; border-radius: 999px; color: #9d2026;
+      background: linear-gradient(180deg, #fffdf7, #fff2d6);
+      box-shadow: 0 3px 9px rgba(129, 78, 28, .12); font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .countdown-editor-trigger:hover, .countdown-editor-trigger[aria-expanded="true"] { background: #fff5dd; }
+    .countdown-editor-trigger:hover, .countdown-editor-trigger[aria-expanded="true"] { background: #ffecc4; box-shadow: 0 5px 12px rgba(129, 78, 28, .18); }
     .target-popover {
       position: absolute; z-index: 10; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
       width: min(340px, calc(100vw - 32px)); padding: 12px; border: 1px solid #e8cc8c;
@@ -113,9 +154,9 @@
     .target-actions button { min-height: 32px; padding: 0 10px; border: 1px solid #dbb977; border-radius: 8px; color: #8e2927; background: #fffaf0; font-size: 10px; font-weight: 700; }
     .target-actions button[type="submit"] { border-color: #b7262b; color: white; background: #b7262b; }
     .target-status { min-height: 14px; margin: 0 !important; color: #6d7045 !important; font-size: 10px !important; }
-    .countdown { width: min(675px, 100%); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 17px; }
+    .countdown { width: min(800px, 100%); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 21px; }
     .count-card {
-      min-height: 132px; position: relative; isolation: isolate; overflow: hidden; border-radius: 16px;
+      min-height: 150px; position: relative; isolation: isolate; overflow: hidden; border-radius: 16px;
       border: 1px solid #f4d887; background: linear-gradient(145deg, #e8473c, #c9222b 59%, #a91a25);
       box-shadow: 0 9px 0 rgba(151,27,31,.1), 0 14px 22px rgba(134,35,28,.2), inset 0 1px 0 rgba(255,239,181,.55);
       display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fffdf6;
@@ -126,16 +167,22 @@
     .count-number { display: block; margin-top: 6px; color: white; font-size: clamp(43px, 6.5vw, 65px); line-height: 1; letter-spacing: -.055em; font-weight: 700; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; text-shadow: 0 3px 9px rgba(91,13,16,.22); }
     .count-sticker { position: absolute; font-size: 21px; right: 10px; bottom: 8px; filter: drop-shadow(0 2px 3px rgba(75,10,10,.3)); }
     .countdown-finished .count-number { color: #ffe58f; }
-    .hero-wish { margin: 22px 0 0; font: 700 clamp(20px, 3vw, 29px)/1.25 "Dancing Script", cursive; color: #a51f27; }
-    .hero-note { margin: 5px 0 0; color: #886b4c; font-size: 11px; }
+    .hero-greeting {
+      width: min(760px, 100%); margin-top: 20px; padding: 10px 20px 12px;
+      border: 1px solid rgba(223, 190, 123, .88); border-radius: 16px;
+      background: rgba(255, 250, 236, .91); box-shadow: 0 7px 20px rgba(104, 57, 25, .14);
+      backdrop-filter: blur(8px);
+    }
+    .hero-wish { margin: 0; font: 700 clamp(22px, 3vw, 30px)/1.25 "Dancing Script", cursive; color: #981d25; text-shadow: 0 1px 0 #fff; }
+    .hero-note { margin: 5px 0 0; color: #684b38; font-size: 12px; font-weight: 600; }
     .character {
-      position: absolute; z-index: 3; width: clamp(140px, 18vw, 230px); height: auto;
-      top: 365px; filter: drop-shadow(0 12px 12px rgba(102,58,25,.16));
+      position: absolute; z-index: 3; width: clamp(150px, 14vw, 215px); height: auto;
+      top: 380px; filter: drop-shadow(0 12px 12px rgba(102,58,25,.2));
       animation: float 4.3s ease-in-out infinite; pointer-events: none;
     }
     svg.character, .roof, .branch, .lantern, .scene-ground { display: none; }
-    .boy { left: max(4%, calc((100% - 1260px)/2 + 7%)); }
-    .girl { right: max(4%, calc((100% - 1260px)/2 + 7%)); animation-delay: -1.7s; }
+    .boy { left: max(22px, calc((100% - 1200px)/2 - 45px)); }
+    .girl { right: max(22px, calc((100% - 1200px)/2 - 45px)); animation-delay: -1.7s; }
     @keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-11px) rotate(1deg); } }
     .scene-ground { position: absolute; z-index: 0; bottom: 0; left: 0; right: 0; height: 145px; background: linear-gradient(0deg, rgba(199,131,49,.16), transparent); pointer-events: none; }
     .scene-ground:before { content: ""; position: absolute; bottom: -75px; left: -5%; width: 110%; height: 150px; border-radius: 50% 50% 0 0; background: linear-gradient(180deg, #9d5436, #673829); box-shadow: 0 -7px 0 rgba(223,164,76,.44); }
@@ -399,11 +446,35 @@
     .toast { position: fixed; z-index: 12; left: 50%; bottom: 25px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: #6f2c24; color: white; padding: 11px 16px; border-radius: 99px; font-size: 12px; transition: .2s; box-shadow: var(--shadow); }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
     .page-footer { padding: 23px 0; background: #f5e5c7; color: #8b7058; text-align: center; font-size: 10px; }
+    @media (max-width: 1200px) {
+      .countdown { width: min(650px, 100%); }
+      .character { width: clamp(110px, 12vw, 145px); }
+    }
     @media (max-width: 1000px) {
-      .character { width: 155px; top: 430px; }
-      .boy { left: 1%; }
-      .girl { right: 1%; }
+      .countdown { width: min(650px, 100%); }
+      .character { width: clamp(140px, 14vw, 168px); }
+      .boy { left: 22px; }
+      .girl { right: 22px; }
       .quick-tools { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    }
+    @media (max-width: 980px) {
+      .site-nav { gap: 12px; }
+      .mobile-nav-toggle { display: grid; flex: 0 0 auto; }
+      .primary-nav {
+        position: absolute; z-index: 35; top: calc(100% + 7px); left: 0; right: 0;
+        display: none; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px;
+        padding: 10px; border: 1px solid #ecd7ad; border-radius: 14px;
+        background: #fffdf7; box-shadow: 0 12px 26px rgba(92,54,25,.16);
+      }
+      .primary-nav.open { display: grid; }
+      .primary-nav > .nav-link { width: 100%; justify-content: flex-start; }
+      .primary-nav .nav-soon { display: none; }
+      .nav-more { grid-column: 1 / -1; }
+      .nav-more summary { width: 100%; justify-content: flex-start; }
+      .nav-dropdown { position: static; min-width: 0; margin-top: 4px; border: 0; background: #fff8e9; box-shadow: none; }
+    }
+    @media (max-width: 991px) {
+      .character { display: none; }
     }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 28px, 600px); }
@@ -412,7 +483,6 @@
         background-position: center, center top, center;
         background-size: 100% 100%, 100% auto, 100% 100%;
       }
-      .season:after { display: none; }
       .season:before { top: 145px; width: 400px; height: 400px; }
       .roof { width: 64vw; height: 235px; top: 45px; opacity: .75; }
       .roof-left { left: -20px; }
@@ -421,25 +491,27 @@
       .branch-left { left: -34px; }
       .branch-right { right: -30px; }
       .lantern { top: 156px; width: 48px; height: 83px; }
-      .hero { padding: 143px 0 29px; }
+      .hero { width: calc(100% - 28px); padding: 91px 0 27px; }
       .hero-script { font-size: clamp(25px, 6vw, 34px); }
       .hero-title { font-size: clamp(51px, 12vw, 75px); margin-bottom: 7px; }
       .season-ribbon { margin: 4px 0 12px; font-size: 9px; }
-      .date-card { padding: 13px 12px; }
+      .date-card { padding: 15px 13px; }
       .date-card h2 { font-size: 12px; }
-      .date-card p { font-size: 10px; }
-      .date-card .days-line { font-size: 11px; }
-      .countdown { gap: 7px; margin-top: 13px; }
+      .date-card p { font-size: 11px; }
+      .date-card .days-line { font-size: 12px; }
+      .countdown-editor-trigger { min-height: 42px; font-size: 12px; }
+      .countdown { width: 100%; gap: 7px; margin-top: 15px; }
       .count-card { min-height: 100px; border-radius: 12px; }
       .count-card:before { inset: 4px; border-radius: 9px; }
       .count-label { font-size: 9px; letter-spacing: .1em; }
       .count-number { font-size: clamp(35px, 10vw, 49px); margin-top: 7px; }
       .count-sticker { font-size: 15px; right: 6px; bottom: 5px; }
-      .hero-wish { margin-top: 17px; font-size: 22px; }
-      .hero-note { font-size: 9px; }
-      .character { width: clamp(85px, 24vw, 145px); top: auto; bottom: 16px; opacity: .94; }
-      .boy { left: -12px; }
-      .girl { right: -12px; }
+      .hero-greeting { margin-top: 16px; padding: 9px 11px 10px; border-radius: 13px; }
+      .hero-wish { font-size: 22px; }
+      .hero-note { font-size: 10px; line-height: 1.45; }
+      .character { display: block; width: clamp(85px, 24vw, 145px); top: auto; bottom: 16px; opacity: .94; }
+      .boy { left: 0; }
+      .girl { right: 0; }
       .scene-ground { height: 90px; }
       .scene-ground:before { height: 90px; bottom: -58px; }
       .scene-ground:after { bottom: 4px; font-size: 10px; letter-spacing: 9px; }
@@ -470,6 +542,7 @@
     }
     @media (max-width: 390px) {
       .wrap { width: calc(100% - 22px); }
+      .hero { width: calc(100% - 22px); }
       .countdown { gap: 5px; }
       .count-card { min-height: 89px; }
       .count-number { font-size: 34px; }
@@ -484,6 +557,34 @@
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <nav class="site-nav wrap" aria-label="Điều hướng chính">
+      <a class="brand" href="#home" aria-label="Sắp Tết 2027 - Trang chủ">
+        <span class="brand-mark" aria-hidden="true">2027</span>
+        <span class="brand-copy"><strong>Sắp Tết</strong><small>Đếm ngược Tết 2027</small></span>
+      </a>
+      <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Mở menu">
+        <span id="mobileNavIcon" aria-hidden="true">☰</span>
+      </button>
+      <div class="primary-nav" id="primaryNav">
+        <a class="nav-link active" href="#home" aria-current="page"><span aria-hidden="true">⌂</span>Trang chủ</a>
+        <a class="nav-link" href="#games"><span aria-hidden="true">🎮</span>Trò chơi</a>
+        <button class="nav-link nav-link-disabled" type="button" disabled aria-label="Cửa hàng, sắp ra mắt">
+          <span aria-hidden="true">🛍️</span>Cửa hàng<span class="nav-soon">Sắp ra mắt</span>
+        </button>
+        <a class="nav-link" href="#calendar"><span aria-hidden="true">📅</span>Lịch Âm</a>
+        <a class="nav-link" href="#tools"><span aria-hidden="true">📱</span>Ứng dụng</a>
+        <details class="nav-more" id="navMore">
+          <summary><span aria-hidden="true">⋯</span>Thêm</summary>
+          <div class="nav-dropdown">
+            <a href="#lixi">🧧 Máy tính lì xì</a>
+            <a href="#greeting">🎨 Tạo ảnh lời chúc</a>
+            <a href="#blessings">💌 Kho lời chúc</a>
+          </div>
+        </details>
+      </div>
+    </nav>
+  </header>
   <section class="season" id="home" aria-label="Đếm ngược Tết Nguyên Đán 2027">
     <svg class="roof roof-left" viewBox="0 0 620 360" aria-hidden="true">
       <defs><linearGradient id="roofTile" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9f2926"/><stop offset=".48" stop-color="#c64a35"/><stop offset="1" stop-color="#7e2625"/></linearGradient></defs>
@@ -552,7 +653,7 @@
         <p id="todayLine">Hôm nay: Đang cập nhật…</p>
         <p class="days-line" id="daysLine">Hôm nay còn … ngày nữa đến Tết Nguyên Đán 2027</p>
         <div class="countdown-editor" id="countdownEditor">
-          <button class="countdown-editor-trigger" id="toggleCountdownEditor" type="button" aria-expanded="false" aria-controls="countdownPopover" aria-haspopup="dialog">🗓 Chỉnh ngày giờ</button>
+          <button class="countdown-editor-trigger" id="toggleCountdownEditor" type="button" aria-expanded="false" aria-controls="countdownPopover" aria-haspopup="dialog">🗓️ Chỉnh ngày giờ</button>
           <div class="target-popover" id="countdownPopover" role="dialog" aria-label="Chỉnh ngày giờ đếm ngược" hidden>
             <form class="target-form" id="countdownForm">
               <div class="target-fields">
@@ -578,8 +679,10 @@
         <div class="count-card"><span class="count-label">PHÚT</span><span class="count-number" id="minutes">00</span><span class="count-sticker" aria-hidden="true">🐱</span></div>
         <div class="count-card"><span class="count-label">GIÂY</span><span class="count-number" id="seconds">00</span><span class="count-sticker" aria-hidden="true">🌼</span></div>
       </div>
-      <p class="hero-wish">Chúc Mừng Năm Mới – Vạn Sự Như Ý!</p>
-      <p class="hero-note">Chúc bạn một mùa xuân bình an, sum vầy và ngập tràn may mắn.</p>
+      <div class="hero-greeting">
+        <p class="hero-wish">Chúc Mừng Năm Mới – Vạn Sự Như Ý!</p>
+        <p class="hero-note">Chúc bạn một mùa xuân bình an, sum vầy và ngập tràn may mắn.</p>
+      </div>
     </div>
 
     <svg class="character boy" viewBox="0 0 220 270" role="img" aria-label="Bé trai mặc áo dài đỏ cầm bao lì xì">
@@ -870,6 +973,52 @@
       const TET_TARGET = Date.UTC(2027, 1, 5, 17, 0, 0);
       const COUNTDOWN_STORAGE_KEY = "saptet-countdown-target-v1";
       const $ = (id) => document.getElementById(id);
+      const siteNav = document.querySelector(".site-nav");
+      const mobileNavToggle = $("mobileNavToggle");
+      const primaryNav = $("primaryNav");
+      const navMore = $("navMore");
+      function closeMobileNav(restoreFocus) {
+        primaryNav.classList.remove("open");
+        mobileNavToggle.setAttribute("aria-expanded", "false");
+        mobileNavToggle.setAttribute("aria-label", "Mở menu");
+        $("mobileNavIcon").textContent = "☰";
+        if (restoreFocus) mobileNavToggle.focus();
+      }
+      mobileNavToggle.addEventListener("click", () => {
+        const isOpen = mobileNavToggle.getAttribute("aria-expanded") !== "true";
+        primaryNav.classList.toggle("open", isOpen);
+        mobileNavToggle.setAttribute("aria-expanded", String(isOpen));
+        mobileNavToggle.setAttribute("aria-label", isOpen ? "Đóng menu" : "Mở menu");
+        $("mobileNavIcon").textContent = isOpen ? "×" : "☰";
+      });
+      siteNav.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", () => closeMobileNav(false));
+      });
+      primaryNav.querySelectorAll(".nav-link[href]").forEach((link) => {
+        link.addEventListener("click", () => {
+          primaryNav.querySelectorAll(".nav-link.active").forEach((activeLink) => {
+            activeLink.classList.remove("active");
+            activeLink.removeAttribute("aria-current");
+          });
+          link.classList.add("active");
+          link.setAttribute("aria-current", "page");
+        });
+      });
+      document.addEventListener("click", (event) => {
+        if (!siteNav.contains(event.target)) {
+          closeMobileNav(false);
+          navMore.open = false;
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && mobileNavToggle.getAttribute("aria-expanded") === "true") {
+          closeMobileNav(true);
+          navMore.open = false;
+        }
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 980) closeMobileNav(false);
+      });
       const pad = (value) => String(value).padStart(2, "0");
       function readCountdownTarget() {
         try {
