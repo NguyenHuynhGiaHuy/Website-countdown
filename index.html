@@ -43,7 +43,7 @@
       position: relative; isolation: isolate; overflow: hidden; min-height: 100vh;
       background:
         linear-gradient(rgba(255,250,235,.1), rgba(255,248,230,.1)),
-        url("assets/tet-spring-background.png") center / 100% 100% no-repeat,
+        url("assets/tet-spring-background.png") center / auto 100% no-repeat,
         linear-gradient(180deg, #f8dca8 0%, #fff0c8 34%, #fff6df 72%, #f6dfb4 100%);
     }
     .season:before {
@@ -400,7 +400,11 @@
     }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 28px, 600px); }
-      .season { min-height: 0; padding-bottom: 100px; }
+      .season {
+        min-height: 0; padding-bottom: 100px;
+        background-position: center, center top, center;
+        background-size: 100% 100%, 100% auto, 100% 100%;
+      }
       .season:before { top: 145px; width: 400px; height: 400px; }
       .roof { width: 64vw; height: 235px; top: 45px; opacity: .75; }
       .roof-left { left: -20px; }
