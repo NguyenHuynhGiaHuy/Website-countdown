@@ -23,14 +23,13 @@
       --line: #f0dfc0;
       --green: #376943;
       --shadow: 0 16px 42px rgba(112, 52, 18, .12);
-      --header-height: 68px;
       font-family: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
       color: var(--ink);
       font-synthesis: none;
       text-rendering: optimizeLegibility;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 14px); }
+    html { scroll-behavior: smooth; scroll-padding-top: 14px; }
     body { margin: 0; min-width: 0; background: var(--cream); }
     button, input, select { font: inherit; }
     button, a, summary { -webkit-tap-highlight-color: transparent; }
@@ -40,54 +39,8 @@
     }
     a { color: inherit; }
     .wrap { width: min(1190px, calc(100% - 44px)); margin-inline: auto; }
-    .site-header {
-      position: sticky; z-index: 30; top: 0; min-height: var(--header-height);
-      border-bottom: 1px solid rgba(226, 205, 166, .72);
-      background: rgba(255, 253, 247, .93); box-shadow: 0 5px 20px rgba(105, 61, 27, .08);
-      backdrop-filter: blur(14px);
-    }
-    .site-nav {
-      position: relative; display: flex; align-items: center; justify-content: space-between;
-      gap: 20px; min-height: var(--header-height);
-    }
-    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--red-dark); text-decoration: none; flex: 0 0 auto; }
-    .brand-mark {
-      position: relative; display: grid; place-items: center; width: 42px; height: 40px;
-      padding-top: 5px; border: 1px solid #e8ba62; border-radius: 9px;
-      color: #ffdf83; background: linear-gradient(145deg, #dd3b36, #a91620);
-      box-shadow: 0 3px 8px rgba(153, 35, 29, .2); font-size: 10px; font-weight: 800;
-    }
-    .brand-mark:before { position: absolute; content: ""; left: 0; right: 0; top: 8px; height: 2px; background: #ffe5a0; opacity: .8; }
-    .brand-copy { display: grid; gap: 1px; }
-    .brand-copy strong { font-size: 15px; line-height: 1.1; }
-    .brand-copy small { color: #967557; font-size: 9px; white-space: nowrap; }
-    .primary-nav { display: flex; align-items: center; gap: 3px; }
-    .nav-link {
-      position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 39px;
-      padding: 0 10px; border: 0; border-radius: 9px; color: #654536; background: transparent;
-      font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap;
-      transition: color .18s, background .18s;
-    }
-    .nav-link:hover { color: var(--red-dark); background: #fff3df; }
-    .nav-link.active { color: var(--red-dark); font-weight: 800; }
-    .nav-link.active:after { position: absolute; content: ""; left: 11px; right: 11px; bottom: 1px; height: 2px; border-radius: 2px; background: #c62828; }
-    .nav-link-disabled { cursor: not-allowed; color: #9c8976; }
-    .nav-soon { padding: 2px 5px; border-radius: 99px; color: #946a2b; background: #fff0cc; font-size: 8px; font-weight: 700; }
-    .nav-more { position: relative; }
-    .nav-more summary { display: inline-flex; align-items: center; gap: 5px; min-height: 39px; padding: 0 10px; border-radius: 9px; color: #654536; font-size: 12px; font-weight: 600; cursor: pointer; list-style: none; white-space: nowrap; }
-    .nav-more summary::-webkit-details-marker { display: none; }
-    .nav-more summary:after { content: "⌄"; color: #9a6f42; font-size: 12px; }
-    .nav-more[open] summary, .nav-more summary:hover { color: var(--red-dark); background: #fff3df; }
-    .nav-dropdown {
-      position: absolute; z-index: 35; top: calc(100% + 7px); right: 0; display: grid;
-      min-width: 190px; padding: 6px; border: 1px solid #ecd7ad; border-radius: 12px;
-      background: #fffdf7; box-shadow: 0 12px 26px rgba(92, 54, 25, .16);
-    }
-    .nav-dropdown a { padding: 10px 11px; border-radius: 8px; color: #654536; font-size: 12px; text-decoration: none; }
-    .nav-dropdown a:hover { color: var(--red-dark); background: #fff3df; }
-    .mobile-nav-toggle { display: none; place-items: center; width: 40px; height: 40px; border: 1px solid #e6d3b1; border-radius: 10px; color: var(--red-dark); background: #fffaf0; font-size: 20px; }
     .season {
-      position: relative; isolation: isolate; overflow: hidden; min-height: calc(100vh - var(--header-height));
+      position: relative; isolation: isolate; overflow: hidden; min-height: 100vh;
       background:
         linear-gradient(rgba(255,250,235,.1), rgba(255,248,230,.1)),
         url("assets/tet-spring-background.png?v=2") center / cover no-repeat,
@@ -457,22 +410,6 @@
       .girl { right: 22px; }
       .quick-tools { grid-template-columns: repeat(3, minmax(0,1fr)); }
     }
-    @media (max-width: 980px) {
-      .site-nav { gap: 12px; }
-      .mobile-nav-toggle { display: grid; flex: 0 0 auto; }
-      .primary-nav {
-        position: absolute; z-index: 35; top: calc(100% + 7px); left: 0; right: 0;
-        display: none; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px;
-        padding: 10px; border: 1px solid #ecd7ad; border-radius: 14px;
-        background: #fffdf7; box-shadow: 0 12px 26px rgba(92,54,25,.16);
-      }
-      .primary-nav.open { display: grid; }
-      .primary-nav > .nav-link { width: 100%; justify-content: flex-start; }
-      .primary-nav .nav-soon { display: none; }
-      .nav-more { grid-column: 1 / -1; }
-      .nav-more summary { width: 100%; justify-content: flex-start; }
-      .nav-dropdown { position: static; min-width: 0; margin-top: 4px; border: 0; background: #fff8e9; box-shadow: none; }
-    }
     @media (max-width: 991px) {
       .character { display: none; }
     }
@@ -557,34 +494,6 @@
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="site-nav wrap" aria-label="Điều hướng chính">
-      <a class="brand" href="#home" aria-label="Sắp Tết 2027 - Trang chủ">
-        <span class="brand-mark" aria-hidden="true">2027</span>
-        <span class="brand-copy"><strong>Sắp Tết</strong><small>Đếm ngược Tết 2027</small></span>
-      </a>
-      <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Mở menu">
-        <span id="mobileNavIcon" aria-hidden="true">☰</span>
-      </button>
-      <div class="primary-nav" id="primaryNav">
-        <a class="nav-link active" href="#home" aria-current="page"><span aria-hidden="true">⌂</span>Trang chủ</a>
-        <a class="nav-link" href="#games"><span aria-hidden="true">🎮</span>Trò chơi</a>
-        <button class="nav-link nav-link-disabled" type="button" disabled aria-label="Cửa hàng, sắp ra mắt">
-          <span aria-hidden="true">🛍️</span>Cửa hàng<span class="nav-soon">Sắp ra mắt</span>
-        </button>
-        <a class="nav-link" href="#calendar"><span aria-hidden="true">📅</span>Lịch Âm</a>
-        <a class="nav-link" href="#tools"><span aria-hidden="true">📱</span>Ứng dụng</a>
-        <details class="nav-more" id="navMore">
-          <summary><span aria-hidden="true">⋯</span>Thêm</summary>
-          <div class="nav-dropdown">
-            <a href="#lixi">🧧 Máy tính lì xì</a>
-            <a href="#greeting">🎨 Tạo ảnh lời chúc</a>
-            <a href="#blessings">💌 Kho lời chúc</a>
-          </div>
-        </details>
-      </div>
-    </nav>
-  </header>
   <section class="season" id="home" aria-label="Đếm ngược Tết Nguyên Đán 2027">
     <svg class="roof roof-left" viewBox="0 0 620 360" aria-hidden="true">
       <defs><linearGradient id="roofTile" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9f2926"/><stop offset=".48" stop-color="#c64a35"/><stop offset="1" stop-color="#7e2625"/></linearGradient></defs>
@@ -973,52 +882,6 @@
       const TET_TARGET = Date.UTC(2027, 1, 5, 17, 0, 0);
       const COUNTDOWN_STORAGE_KEY = "saptet-countdown-target-v1";
       const $ = (id) => document.getElementById(id);
-      const siteNav = document.querySelector(".site-nav");
-      const mobileNavToggle = $("mobileNavToggle");
-      const primaryNav = $("primaryNav");
-      const navMore = $("navMore");
-      function closeMobileNav(restoreFocus) {
-        primaryNav.classList.remove("open");
-        mobileNavToggle.setAttribute("aria-expanded", "false");
-        mobileNavToggle.setAttribute("aria-label", "Mở menu");
-        $("mobileNavIcon").textContent = "☰";
-        if (restoreFocus) mobileNavToggle.focus();
-      }
-      mobileNavToggle.addEventListener("click", () => {
-        const isOpen = mobileNavToggle.getAttribute("aria-expanded") !== "true";
-        primaryNav.classList.toggle("open", isOpen);
-        mobileNavToggle.setAttribute("aria-expanded", String(isOpen));
-        mobileNavToggle.setAttribute("aria-label", isOpen ? "Đóng menu" : "Mở menu");
-        $("mobileNavIcon").textContent = isOpen ? "×" : "☰";
-      });
-      siteNav.querySelectorAll('a[href^="#"]').forEach((link) => {
-        link.addEventListener("click", () => closeMobileNav(false));
-      });
-      primaryNav.querySelectorAll(".nav-link[href]").forEach((link) => {
-        link.addEventListener("click", () => {
-          primaryNav.querySelectorAll(".nav-link.active").forEach((activeLink) => {
-            activeLink.classList.remove("active");
-            activeLink.removeAttribute("aria-current");
-          });
-          link.classList.add("active");
-          link.setAttribute("aria-current", "page");
-        });
-      });
-      document.addEventListener("click", (event) => {
-        if (!siteNav.contains(event.target)) {
-          closeMobileNav(false);
-          navMore.open = false;
-        }
-      });
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && mobileNavToggle.getAttribute("aria-expanded") === "true") {
-          closeMobileNav(true);
-          navMore.open = false;
-        }
-      });
-      window.addEventListener("resize", () => {
-        if (window.innerWidth > 980) closeMobileNav(false);
-      });
       const pad = (value) => String(value).padStart(2, "0");
       function readCountdownTarget() {
         try {
