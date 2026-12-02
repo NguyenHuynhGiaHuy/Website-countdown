@@ -1,0 +1,2017 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7e7">
+  <meta name="description" content="Cùng đếm ngược đến Tết Nguyên Đán Đinh Mùi 2027. Xem lịch âm, gửi lời chúc và chơi game Tết.">
+  <title>Sắp Tết 2027 — Đếm ngược Tết Đinh Mùi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #c62828;
+      --red-dark: #9f171d;
+      --red-bright: #df3431;
+      --gold: #f5c95f;
+      --gold-deep: #d99d32;
+      --cream: #fff8e9;
+      --paper: #fffdf7;
+      --ink: #512e22;
+      --muted: #876e5d;
+      --line: #f0dfc0;
+      --green: #376943;
+      --shadow: 0 16px 42px rgba(112, 52, 18, .12);
+      font-family: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+      color: var(--ink);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { margin: 0; min-width: 320px; background: var(--cream); }
+    button, input, select { font: inherit; }
+    button, a, summary { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid #e8a73c; outline-offset: 3px;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1190px, calc(100% - 44px)); margin-inline: auto; }
+    .season {
+      position: relative; isolation: isolate; overflow: hidden; min-height: 100vh;
+      background:
+        linear-gradient(rgba(255,250,235,.1), rgba(255,248,230,.1)),
+        url("assets/tet-spring-background.png") center / 100% 100% no-repeat,
+        linear-gradient(180deg, #f8dca8 0%, #fff0c8 34%, #fff6df 72%, #f6dfb4 100%);
+    }
+    .season:before {
+      position: absolute; z-index: -1; content: ""; width: 540px; height: 540px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,229,.95) 0, rgba(255,218,122,.35) 42%, transparent 72%);
+      left: 50%; top: 110px; transform: translateX(-50%); pointer-events: none;
+    }
+    .roof {
+      position: absolute; z-index: -1; width: min(45vw, 610px); height: 350px; top: 0;
+      opacity: .96; pointer-events: none;
+    }
+    .roof-left { left: -20px; }
+    .roof-right { right: -20px; transform: scaleX(-1); }
+    .branch { position: absolute; z-index: -1; width: min(31vw, 420px); height: auto; top: 84px; pointer-events: none; filter: drop-shadow(0 4px 3px rgba(127,75,25,.07)); }
+    .branch-left { left: -30px; }
+    .branch-right { right: -24px; transform: scaleX(-1) rotate(-2deg); }
+    .lantern { position: absolute; z-index: 1; top: 196px; width: 69px; height: 113px; pointer-events: none; filter: drop-shadow(0 10px 12px rgba(103,45,21,.18)); animation: lantern-sway 4.5s ease-in-out infinite; transform-origin: top center; }
+    .lantern-one { left: clamp(5%, calc((100% - 1160px)/2 + 20px), 13%); }
+    .lantern-two { right: clamp(5%, calc((100% - 1160px)/2 + 20px), 13%); animation-delay: -1.5s; }
+    @keyframes lantern-sway { 0%,100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+    .petal-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .hero {
+      position: relative; z-index: 2; width: min(820px, 100%); margin: 0 auto; padding: 151px 15px 47px;
+      text-align: center; display: flex; flex-direction: column; align-items: center;
+    }
+    .hero-script { margin: 0; color: #69402b; font: 600 clamp(26px, 3.2vw, 41px)/1.2 "Dancing Script", "Brush Script MT", cursive; }
+    .hero-title { margin: 2px 0 11px; color: #bd2027; font: 400 clamp(49px, 7.4vw, 88px)/1.05 Pacifico, "Dancing Script", cursive; text-shadow: 0 3px 0 rgba(255,228,162,.95), 0 7px 18px rgba(143,43,20,.14); letter-spacing: -.045em; }
+    .hero-title .year { color: #dc342a; }
+    .season-ribbon { display: flex; align-items: center; gap: 10px; color: #b8862c; font-size: 11px; letter-spacing: .16em; font-weight: 700; text-transform: uppercase; margin: 6px 0 15px; }
+    .season-ribbon:before, .season-ribbon:after { content: ""; width: 32px; height: 1px; background: #d6aa59; }
+    .date-card {
+      position: relative; z-index: 4; width: min(580px, 100%); padding: 16px 20px 14px; border: 1px solid #e9cd8e; border-radius: 17px;
+      background: rgba(255,253,246,.88); box-shadow: 0 8px 26px rgba(145,91,36,.12); backdrop-filter: blur(8px);
+    }
+    .date-card h2 { margin: 0 0 8px; color: #b6222a; font-size: 14px; font-style: italic; font-weight: 700; }
+    .date-card p { margin: 5px 0; color: #725645; font-size: 12px; }
+    .date-card .days-line { color: #bc3026; font-size: 13px; font-weight: 700; margin-top: 9px; }
+    .countdown-editor { position: relative; z-index: 5; margin-top: 11px; }
+    .countdown-editor-trigger {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 29px; padding: 0 10px;
+      border: 1px solid #e8cc8c; border-radius: 999px; color: #a52c2b; background: rgba(255,255,255,.72);
+      font-size: 10px; font-weight: 700; cursor: pointer; list-style: none;
+    }
+    .countdown-editor-trigger:hover, .countdown-editor-trigger[aria-expanded="true"] { background: #fff5dd; }
+    .target-popover {
+      position: absolute; z-index: 10; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+      width: min(340px, calc(100vw - 32px)); padding: 12px; border: 1px solid #e8cc8c;
+      border-radius: 14px; background: rgba(255,253,246,.98); box-shadow: 0 12px 30px rgba(100,50,24,.24);
+      backdrop-filter: blur(12px);
+    }
+    .target-popover[hidden] { display: none; }
+    .target-form { display: grid; gap: 8px; }
+    .target-fields { display: grid; grid-template-columns: 1.25fr 1fr; gap: 9px; }
+    .target-fields label { display: grid; gap: 4px; color: #876a55; font-size: 10px; text-align: left; }
+    .target-fields input {
+      width: 100%; min-width: 0; height: 35px; padding: 0 8px; border: 1px solid #e8cc8c;
+      border-radius: 8px; color: #694b3b; background: rgba(255,255,255,.9); font-size: 11px;
+    }
+    .target-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; }
+    .target-actions button { min-height: 32px; padding: 0 10px; border: 1px solid #dbb977; border-radius: 8px; color: #8e2927; background: #fffaf0; font-size: 10px; font-weight: 700; }
+    .target-actions button[type="submit"] { border-color: #b7262b; color: white; background: #b7262b; }
+    .target-status { min-height: 14px; margin: 0 !important; color: #6d7045 !important; font-size: 10px !important; }
+    .countdown { width: min(675px, 100%); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 17px; }
+    .count-card {
+      min-height: 132px; position: relative; isolation: isolate; overflow: hidden; border-radius: 16px;
+      border: 1px solid #f4d887; background: linear-gradient(145deg, #e8473c, #c9222b 59%, #a91a25);
+      box-shadow: 0 9px 0 rgba(151,27,31,.1), 0 14px 22px rgba(134,35,28,.2), inset 0 1px 0 rgba(255,239,181,.55);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fffdf6;
+    }
+    .count-card:before { position: absolute; z-index: -1; content: ""; inset: 6px; border: 1px solid rgba(255,216,126,.36); border-radius: 11px; }
+    .count-card:after { position: absolute; z-index: -1; content: ""; width: 102px; height: 102px; border-radius: 50%; right: -48px; bottom: -59px; background: rgba(255,205,106,.1); }
+    .count-label { color: #ffeab0; font-size: 11px; font-style: italic; font-weight: 700; letter-spacing: .17em; }
+    .count-number { display: block; margin-top: 6px; color: white; font-size: clamp(43px, 6.5vw, 65px); line-height: 1; letter-spacing: -.055em; font-weight: 700; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; text-shadow: 0 3px 9px rgba(91,13,16,.22); }
+    .count-sticker { position: absolute; font-size: 21px; right: 10px; bottom: 8px; filter: drop-shadow(0 2px 3px rgba(75,10,10,.3)); }
+    .countdown-finished .count-number { color: #ffe58f; }
+    .hero-wish { margin: 22px 0 0; font: 700 clamp(20px, 3vw, 29px)/1.25 "Dancing Script", cursive; color: #a51f27; }
+    .hero-note { margin: 5px 0 0; color: #886b4c; font-size: 11px; }
+    .character {
+      position: absolute; z-index: 3; width: clamp(140px, 18vw, 230px); height: auto;
+      top: 365px; filter: drop-shadow(0 12px 12px rgba(102,58,25,.16));
+      animation: float 4.3s ease-in-out infinite; pointer-events: none;
+    }
+    svg.character, .roof, .branch, .lantern, .scene-ground { display: none; }
+    .boy { left: max(4%, calc((100% - 1260px)/2 + 7%)); }
+    .girl { right: max(4%, calc((100% - 1260px)/2 + 7%)); animation-delay: -1.7s; }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-11px) rotate(1deg); } }
+    .scene-ground { position: absolute; z-index: 0; bottom: 0; left: 0; right: 0; height: 145px; background: linear-gradient(0deg, rgba(199,131,49,.16), transparent); pointer-events: none; }
+    .scene-ground:before { content: ""; position: absolute; bottom: -75px; left: -5%; width: 110%; height: 150px; border-radius: 50% 50% 0 0; background: linear-gradient(180deg, #9d5436, #673829); box-shadow: 0 -7px 0 rgba(223,164,76,.44); }
+    .scene-ground:after { content: "✿  ✿  ✿  ✿  ✿  ✿  ✿  ✿  ✿  ✿  ✿  ✿  ✿  ✿"; position: absolute; z-index: 1; bottom: 10px; width: 100%; text-align: center; color: rgba(255,222,132,.72); font-size: 15px; letter-spacing: 17px; }
+    .wish-panel {
+      position: relative; z-index: 4; width: min(680px, calc(100% - 32px)); min-height: 100px; margin: -5px auto 42px;
+      display: grid;       grid-template-columns: 63px minmax(0,1fr) 116px; align-items: center; gap: 12px;
+      padding: 14px 19px; border: 1px solid #e8cc8c; border-radius: 17px;
+      background: linear-gradient(110deg, #fff8e7, #fffdf5 46%, #fff2db); box-shadow: 0 10px 28px rgba(108,58,20,.14);
+    }
+    .wish-flower { font-size: 42px; text-align: center; filter: drop-shadow(0 2px 3px rgba(171,96,23,.18)); }
+    .wish-copy { min-width: 0; }
+    .wish-copy .label { color: #b7802c; text-transform: uppercase; font-size: 9px; font-weight: 800; letter-spacing: .15em; }
+    .wish-copy p { margin: 5px 0 0; color: #65412e; font: 600 15px/1.5 "Dancing Script", cursive; font-size: clamp(16px, 2.2vw, 21px); }
+    .wish-right { display: flex; align-items: center; justify-content: center; gap: 5px; }
+    .wish-cat-art { display: grid; justify-items: center; gap: 0; line-height: 1; }
+    .wish-cat-art span:first-child { font-size: 24px; }
+    .wish-cat-art span:last-child { color: #4e8d4e; font-size: 14px; letter-spacing: -5px; padding-right: 5px; }
+    .wish-controls { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .round-button { display: grid; place-items: center; width: 37px; height: 37px; color: white; background: var(--red); border: 0; border-radius: 50%; font-size: 19px; box-shadow: 0 5px 12px rgba(174,38,34,.24); }
+    .round-button:hover { background: var(--red-dark); transform: rotate(-12deg); }
+    .wish-controls small { color: #9a7757; font-size: 8px; white-space: nowrap; }
+    .content { position: relative; z-index: 2; background: linear-gradient(180deg, #fff9ed, #fffdf7); padding: 48px 0 74px; }
+    .section { margin: 0 auto 52px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 20px; }
+    .section-eyebrow { color: #b88635; font-size: 10px; text-transform: uppercase; font-weight: 800; letter-spacing: .17em; margin-bottom: 6px; }
+    .section-heading h2 { margin: 0; color: #692f27; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.04em; }
+    .section-heading p { max-width: 440px; margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .today-pill { background: white; border: 1px solid var(--line); border-radius: 99px; padding: 8px 12px; color: #9c573a; font-size: 11px; white-space: nowrap; }
+    .quick-tools { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 13px; }
+    .tool-card {
+      min-height: 149px; padding: 17px 14px; border: 1px solid #f0dfc2; border-radius: 15px; background: white;
+      text-decoration: none; box-shadow: 0 5px 17px rgba(106,67,30,.055); transition: transform .18s, box-shadow .18s, border-color .18s;
+    }
+    .tool-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #e7c77f; }
+    .tool-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: #fff0da; font-size: 22px; }
+    .tool-card h3 { margin: 12px 0 4px; color: #60392d; font-size: 12px; }
+    .tool-card p { margin: 0; color: #947c68; font-size: 10px; line-height: 1.5; }
+    .games-section { padding-top: 5px; }
+    .game-catalog { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .game-card {
+      position: relative; min-height: 198px; overflow: hidden; border: 0; border-radius: 20px; padding: 22px;
+      color: #fff5dd; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 15px;
+      text-align: left; box-shadow: 0 13px 27px rgba(89,35,32,.16); transition: transform .18s, box-shadow .18s;
+    }
+    .game-card:hover { transform: translateY(-4px); box-shadow: 0 20px 34px rgba(89,35,32,.22); }
+    .game-card:after { content: ""; pointer-events: none; position: absolute; width: 210px; height: 210px; border: 1px solid rgba(255,221,146,.12); border-radius: 50%; right: -72px; top: -105px; box-shadow: 0 0 0 20px rgba(255,221,146,.035), 0 0 0 42px rgba(255,221,146,.025); }
+    .game-card.featured { min-height: 230px; grid-column: 1 / -1; grid-template-columns: .9fr 1.1fr; background: linear-gradient(112deg,#70212e,#a52335 55%,#1e5149); }
+    .game-card.runner-card { background: linear-gradient(125deg,#4c182e,#831e3b 60%,#301831); }
+    .game-card.word-card { background: linear-gradient(125deg,#9b3e20,#c75a25 57%,#78301e); }
+    .game-card-art { position: relative; min-height: 128px; display: grid; place-items: center; font-size: clamp(58px, 8vw, 94px); text-shadow: 0 12px 15px rgba(34,12,12,.3); }
+    .featured .game-card-art { font-size: clamp(70px, 9vw, 112px); }
+    .game-card-copy { position: relative; z-index: 1; }
+    .game-eyebrow { color: #ffdb76; font-size: 9px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .game-card h3 { margin: 7px 0 6px; color: #fff7e6; font: 600 clamp(23px,3vw,34px)/1.15 "Dancing Script", cursive; }
+    .game-card p { margin: 0 0 12px; color: rgba(255,246,224,.82); font-size: 11px; line-height: 1.55; }
+    .game-play { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 0; border-radius: 99px; color: #6a271b; background: linear-gradient(#ffe785,#ffc94d); font-size: 10px; font-weight: 800; }
+    .game-play:hover { background: #fff0a9; }
+    .seed-board-art { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; width: min(250px,100%); transform: rotate(-4deg); padding: 9px; border-radius: 14px; background: linear-gradient(#d7934f,#7c342d); box-shadow: 0 12px 18px rgba(35,12,12,.25); }
+    .seed-board-art span { display: grid; place-items: center; height: 35px; border-radius: 50%; background: #f7d8a1; font-size: 15px; }
+    .seed-board-art span:nth-child(3n) { background: #ffefc9; }
+    .horse-art { filter: drop-shadow(0 8px 5px rgba(20,10,10,.23)); }
+    .word-art { width: 118px; height: 118px; border: 5px solid #ffd56b; border-radius: 28px; display: grid; place-items: center; background: linear-gradient(145deg,#c40e33,#8a102a); color: #ffd958; font: 700 29px/1.15 Pacifico,cursive; text-align: center; transform: rotate(-5deg); box-shadow: 0 9px 18px rgba(42,13,13,.25); }
+    .game-overlay { position: fixed; z-index: 20; inset: 0; display: none; place-items: center; padding: 16px; background: radial-gradient(ellipse at 50% 20%,rgba(104,48,29,.5),rgba(22,9,16,.91)),linear-gradient(135deg,#47232b,#201a22); backdrop-filter: blur(7px); }
+    .game-overlay.open { display: grid; }
+    .game-window { position: relative; width: min(1060px,100%); max-height: min(820px,calc(100vh - 32px)); overflow: auto; border: 1px solid rgba(238,185,101,.44); border-radius: 20px; color: #fff0d4; background: linear-gradient(145deg,#3b1320,#551b28 64%,#172f2d); box-shadow: 0 25px 90px rgba(0,0,0,.4); }
+    .game-window:before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.2; background: radial-gradient(circle at 8% 12%,#f0a74c 0,transparent 24%),radial-gradient(circle at 98% 90%,#298268 0,transparent 28%); }
+    .game-close { position: absolute; z-index: 3; right: 13px; top: 13px; width: 38px; height: 38px; border: 1px solid rgba(255,224,166,.38); border-radius: 50%; color: #ffe4a1; background: rgba(30,8,17,.44); font-size: 21px; }
+    .game-close:hover { background: #a52c31; }
+    .game-view { position: relative; z-index: 1; padding: 36px; }
+    .setup-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 38px; min-height: 500px; }
+    .setup-intro { text-align: center; padding: 20px; }
+    .setup-medallion { width: 76px; height: 76px; display: grid; place-items: center; margin: 0 auto 15px; color: #fff2bd; border: 2px solid #edbd52; border-radius: 50%; background: radial-gradient(circle at 30% 25%,#ed6a3d,#8c1931 75%); font-size: 39px; box-shadow: 0 0 0 8px rgba(240,185,79,.09),0 12px 23px rgba(0,0,0,.2); }
+    .setup-intro h2 { margin: 6px 0; color: #ffd16b; font: 600 clamp(35px,5vw,57px)/1.15 "Dancing Script",cursive; }
+    .setup-intro p { margin: 8px auto; max-width: 365px; color: #f4dec3; font-size: 12px; line-height: 1.7; }
+    .record-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .record-pills span { padding: 7px 9px; color: #f6dfbd; background: rgba(28,9,18,.36); border: 1px solid rgba(248,200,119,.15); border-radius: 99px; font-size: 9px; }
+    .game-config { padding: 20px; border: 1px solid rgba(241,186,91,.38); border-radius: 17px; background: rgba(30,8,17,.4); }
+    .config-title { margin: 0 0 12px; text-align: center; color: #ffe3ae; font-size: 12px; font-weight: 750; }
+    .difficulty-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; }
+    .difficulty {
+      min-height: 84px; border: 1px solid rgba(234,177,89,.18); border-radius: 12px; color: #f8e6ca;
+      background: rgba(25,7,15,.36); display: grid; place-content: center; gap: 3px; text-align: center;
+    }
+    .difficulty .emoji { font-size: 25px; }
+    .difficulty strong { font-size: 11px; }
+    .difficulty small { color: #bd9d7c; font-size: 9px; }
+    .difficulty.active { border: 2px solid #ffd35d; background: rgba(191,115,53,.28); box-shadow: 0 0 16px rgba(237,182,77,.12); }
+    .config-button { width: 100%; min-height: 42px; margin-top: 9px; border: 1px solid rgba(240,197,122,.45); border-radius: 11px; color: #ffe9c4; background: rgba(63,21,30,.55); font-size: 11px; font-weight: 700; }
+    .config-button:hover { background: rgba(140,46,49,.55); }
+    .config-button.gold { color: #642b18; border: 0; background: linear-gradient(#ffe893,#ffc849); }
+    .config-button.gold:hover { background: #fff0a9; }
+    .config-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .config-links { display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
+    .config-links button { border: 0; padding: 7px 5px; color: #e9bd50; background: none; font-size: 10px; font-weight: 700; }
+    .config-links button:hover { color: white; }
+    .rules { margin-top: 15px; padding: 12px; border-radius: 11px; background: rgba(255,245,219,.1); color: #f1ddbd; font-size: 10px; line-height: 1.65; }
+    .rules summary { color: #ffdc80; cursor: pointer; font-weight: 700; }
+    .rules ol { padding-left: 17px; }
+    .online-pane { max-width: 640px; margin: 15px auto; }
+    .online-pane h2 { color: #ffd66e; font: 600 34px "Dancing Script",cursive; }
+    .online-pane p, .online-pane label { color: #eed9c1; font-size: 11px; line-height: 1.65; }
+    .online-pane textarea { width: 100%; min-height: 84px; resize: vertical; padding: 10px; border: 1px solid rgba(241,190,103,.35); border-radius: 10px; color: #ffeccc; background: rgba(13,5,11,.48); font: 10px/1.4 ui-monospace,monospace; }
+    .game-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-right: 45px; }
+    .game-top-title { text-align: center; }
+    .game-top-title h2 { margin: 0; color: #ffd36e; font-size: 19px; }
+    .game-top-title span { color: #cca981; font-size: 9px; }
+    .game-icon-button { width: 38px; height: 38px; border: 1px solid rgba(251,218,156,.25); border-radius: 50%; color: #ffe4ae; background: rgba(16,6,12,.4); font-size: 16px; }
+    .scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; max-width: 570px; margin: 20px auto 23px; align-items: center; }
+    .score-box { display: flex; align-items: center; justify-content: space-between; min-height: 53px; padding: 7px 12px; border: 1px solid #916d55; border-radius: 11px; background: rgba(17,8,15,.48); }
+    .score-box.current { border-color: #e7b648; box-shadow: 0 0 12px rgba(255,203,68,.15); }
+    .score-box span { color: #e3c8a7; font-size: 9px; }
+    .score-box strong { color: #fff4dc; font-size: 23px; }
+    .move-clock { min-width: 78px; padding: 8px; text-align: center; border: 1px solid rgba(236,191,104,.32); border-radius: 12px; color: #ffe6b0; background: rgba(30,8,17,.4); font-variant-numeric: tabular-nums; }
+    .move-clock strong { display: block; font-size: 15px; }
+    .move-clock small { color: #b89a79; font-size: 8px; }
+    .board-frame { padding: 12px; border: 1px solid #e8bb7a; border-radius: 23px; background: linear-gradient(145deg,#d89a64,#9f5139 40%,#71342e); box-shadow: inset 0 0 0 5px rgba(255,223,174,.22),0 15px 26px rgba(0,0,0,.25); }
+    .board-grid { display: grid; grid-template-columns: 75px repeat(5,minmax(0,1fr)) 75px; grid-template-rows: repeat(2,102px); gap: 7px; }
+    .pit {
+      position: relative; min-width: 0; border: 2px solid #82472f; border-radius: 19px; color: #623923;
+      background: linear-gradient(150deg,#fff5d5,#eecb96); box-shadow: inset 0 -5px 0 rgba(131,73,43,.13),0 4px 0 #673428;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: transform .12s, border-color .12s, background .12s;
+    }
+    .pit:hover { transform: translateY(-2px); border-color: #f6c64e; }
+    .pit:disabled { cursor: default; opacity: .8; }
+    .pit.current-choice { border-color: #eec342; box-shadow: 0 0 0 3px rgba(255,211,81,.28),0 4px 0 #673428; }
+    .pit.quan { grid-row: 1 / 3; border-radius: 40px; border-color: #f4d184; background: linear-gradient(150deg,#fff8dc,#f0d7aa); }
+    .pit[data-pit="0"] { grid-column: 1; }
+    .pit[data-pit="6"] { grid-column: 7; }
+    .pit[data-pit="11"] { grid-column: 2; grid-row: 1; }
+    .pit[data-pit="10"] { grid-column: 3; grid-row: 1; }
+    .pit[data-pit="9"] { grid-column: 4; grid-row: 1; }
+    .pit[data-pit="8"] { grid-column: 5; grid-row: 1; }
+    .pit[data-pit="7"] { grid-column: 6; grid-row: 1; }
+    .pit[data-pit="1"] { grid-column: 2; grid-row: 2; }
+    .pit[data-pit="2"] { grid-column: 3; grid-row: 2; }
+    .pit[data-pit="3"] { grid-column: 4; grid-row: 2; }
+    .pit[data-pit="4"] { grid-column: 5; grid-row: 2; }
+    .pit[data-pit="5"] { grid-column: 6; grid-row: 2; }
+    .pit .seeds { max-width: 84%; color: #6b432d; font-size: 15px; line-height: 1.1; word-break: break-all; letter-spacing: -3px; }
+    .pit .pit-count { color: #5c3025; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .pit.quan .pit-count { font-size: 11px; }
+    .pit.quan .seeds { font-size: 25px; }
+    .pit-name { color: #946646; font-size: 7px; font-weight: 700; letter-spacing: .08em; }
+    .board-message { min-height: 23px; margin: 10px 0; color: #ffdf97; text-align: center; font-size: 11px; }
+    .board-toolbar { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .board-toolbar button { min-height: 36px; padding: 0 12px; border: 1px solid rgba(245,204,128,.34); border-radius: 10px; color: #fce7bf; background: rgba(21,8,15,.38); font-size: 10px; }
+    .board-toolbar button:hover { background: rgba(151,46,46,.58); }
+    .end-panel { margin: 14px auto 0; text-align: center; color: #ffdc8a; }
+    .hidden { display: none !important; }
+    .runner-wrap { padding: 30px 0 5px; text-align: center; }
+    .runner-wrap h2 { color: #ffd36e; font: 600 36px "Dancing Script",cursive; }
+    .runner-hud { display:flex; justify-content:space-between; max-width:780px; margin:0 auto 9px; color:#ffe6b6; font-size:11px; }
+    #runnerCanvas { width:100%; max-width:780px; height:auto; border:1px solid #d59b57; border-radius:15px; background:#f7d89a; touch-action:manipulation; }
+    .runner-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .word-wrap { max-width:700px; margin:0 auto; padding:25px 0; text-align:center; }
+    .word-wrap h2 { color:#ffd36e; font:600 36px "Dancing Script",cursive; }
+    .word-score { color:#ffe3a7; font-size:12px; }
+    .word-chain { min-height:150px; margin:18px 0; display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:8px; padding:16px; border:1px solid rgba(241,190,103,.28); border-radius:15px; background:rgba(22,7,14,.32); }
+    .word-chip { padding:9px 12px; border-radius:99px; color:#663425; background:#ffe5a7; font-size:11px; }
+    .word-chip.ai { color:#f8e5c4; border:1px solid rgba(255,233,194,.2); background:rgba(255,255,255,.1); }
+    .word-input-row { display:flex; gap:8px; }
+    .word-input-row input { flex:1; min-width:0; height:42px; padding:0 12px; border:1px solid rgba(236,190,112,.35); border-radius:10px; color:#fff1d2; background:rgba(16,5,12,.44); }
+    .word-input-row input::placeholder { color:#c8a98a; }
+    .game-caption { color:#d5b798; font-size:10px; line-height:1.55; }
+    @media (max-width: 760px) {
+      .game-catalog { grid-template-columns: 1fr; gap: 11px; }
+      .game-card, .game-card.featured { min-height: 176px; padding: 16px; gap: 8px; }
+      .game-card-art { min-height: 110px; }
+      .seed-board-art { width: min(210px,100%); gap: 4px; padding: 7px; }
+      .seed-board-art span { height: 29px; font-size: 12px; }
+      .game-view { padding: 53px 17px 20px; }
+      .setup-grid { grid-template-columns: 1fr; gap: 12px; min-height: 0; }
+      .setup-intro { padding: 0 8px; }
+      .setup-medallion { width: 57px; height: 57px; font-size: 29px; margin-bottom: 8px; }
+      .setup-intro h2 { font-size: 39px; }
+      .setup-intro p { font-size: 10px; margin: 5px auto; }
+      .record-pills { margin-top: 9px; }
+      .game-config { padding: 13px; }
+      .difficulty { min-height: 72px; }
+      .game-topbar { padding-right: 37px; }
+      .scoreboard { margin: 14px auto; gap: 5px; }
+      .score-box { padding: 5px 7px; min-height: 45px; }
+      .score-box span { font-size: 8px; }
+      .score-box strong { font-size: 19px; }
+      .move-clock { min-width: 60px; padding: 6px 3px; }
+      .board-frame { padding: 6px; border-radius: 16px; }
+      .board-grid { grid-template-columns: 43px repeat(5,minmax(0,1fr)) 43px; grid-template-rows: repeat(2,74px); gap: 4px; }
+      .pit { border-width: 1px; border-radius: 12px; }
+      .pit.quan { border-radius: 25px; }
+      .pit .seeds { font-size: 10px; letter-spacing: -3px; }
+      .pit .pit-count { font-size: 11px; }
+      .pit.quan .seeds { font-size: 19px; }
+      .pit-name { font-size: 6px; }
+      .board-toolbar { gap: 5px; }
+      .board-toolbar button { padding: 0 8px; font-size: 9px; }
+      .calendar-detail-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .feature-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: stretch; }
+    .feature-panel { padding: 22px; background: white; border: 1px solid #eedcbb; border-radius: 17px; box-shadow: 0 7px 20px rgba(110,64,28,.06); }
+    .feature-panel h3 { margin: 0; font-size: 17px; color: #68372a; }
+    .feature-panel .sub { margin: 5px 0 17px; color: var(--muted); font-size: 11px; }
+    .month-controls { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin: 13px 0; }
+    .month-controls button { border: 1px solid var(--line); color: var(--red-dark); background: white; border-radius: 9px; width: 35px; height: 34px; font-size: 17px; }
+    .month-controls select, .form-control { height: 37px; padding: 0 10px; color: #694b3b; background: white; border: 1px solid var(--line); border-radius: 9px; font-size: 11px; }
+    .month-title { color: #9f302a; font-size: 13px; font-weight: 750; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 4px; }
+    .weekday { text-align: center; padding: 5px 0; color: #a17d57; font-size: 9px; font-weight: 700; }
+    .calendar-day {
+      min-height: 48px; padding: 5px 2px 3px; border: 1px solid transparent; border-radius: 8px;
+      color: #58463a; background: #fffaf0; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    .calendar-day:hover { background: #fff0d6; }
+    .calendar-day.outside { color: #c7b9a5; background: transparent; }
+    .calendar-day.today { border-color: #d44b36; background: #fff1e9; }
+    .calendar-day.selected { color: white; background: var(--red); box-shadow: 0 3px 9px rgba(183,38,35,.18); }
+    .calendar-day.holiday:not(.selected) .solar { color: #c42a2b; font-weight: 800; }
+    .solar { font-size: 11px; font-weight: 650; line-height: 1; }
+    .lunar { font-size: 8px; color: #a78d72; line-height: 1; }
+    .selected .lunar { color: #ffe3af; }
+    .calendar-detail { margin-top: 13px; padding: 12px 13px; background: #fff8e9; border-radius: 11px; color: #694d3b; font-size: 11px; line-height: 1.7; }
+    .calendar-detail strong { color: #a52c2b; }
+    .zodiac-hours { margin-top: 5px; color: #8c765f; }
+    .day-info-panel { background: linear-gradient(145deg,#fff,#fffaf1); }
+    .day-info-heading { display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid #f1dfc2; }
+    .day-info-icon { display:grid; place-items:center; flex:0 0 36px; width:36px; height:36px; border-radius:11px; color:#b5262c; background:#fff0df; font-size:21px; }
+    .day-info-heading h3 { margin:0; color:#bb2731; font-size:15px; }
+    .day-info-heading p { margin:3px 0 0; color:#92745e; font-size:9px; }
+    .good-day-badge { margin-left:auto; padding:5px 8px; border-radius:99px; color:#36764a; background:#e9f5e8; font-size:8px; font-weight:800; white-space:nowrap; }
+    .calendar-note { margin:10px 0 12px; padding:9px 10px; border-left:3px solid #aeb9ca; border-radius:7px; color:#718095; background:#f4f6f9; font-size:9px; line-height:1.55; }
+    .date-info-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .info-card { min-width:0; min-height:69px; padding:10px; border:1px solid #f3e7d4; border-radius:10px; background:#fffdfa; }
+    .info-card h4 { margin:0 0 6px; color:#a94725; font-size:10px; }
+    .info-card p { margin:0; color:#65544a; font-size:10px; line-height:1.55; }
+    .info-card.wide { grid-column:1 / -1; min-height:55px; }
+    .game-prompt { margin: 16px 0; padding: 17px 13px; border-radius: 12px; background: #fff5e3; text-align: center; color: #87402c; font: 700 22px "Dancing Script", cursive; }
+    .game-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .game-option { min-height: 42px; padding: 8px; border: 1px solid #ecd6ab; border-radius: 10px; background: white; color: #644633; font-size: 11px; }
+    .game-option:hover { border-color: #d64d38; color: var(--red); background: #fff7ec; }
+    .game-option.correct { color: #2f7040; border-color: #84bf87; background: #eef9eb; }
+    .game-option.wrong { color: #a62525; border-color: #e49a82; background: #fff0ec; }
+    .game-result { min-height: 28px; margin-top: 10px; color: #8e6e52; font-size: 11px; text-align: center; }
+    .score-row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; color: #90765c; font-size: 10px; }
+    .score-row button { border: 0; background: none; color: #ae302b; font-size: 10px; text-decoration: underline; }
+    .calculator { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }
+    .calculator label { display: grid; gap: 5px; color: #8e7359; font-size: 10px; }
+    .calculator input { width: 100%; height: 38px; min-width: 0; border: 1px solid var(--line); border-radius: 9px; padding: 0 9px; color: var(--ink); background: white; }
+    .red-button { height: 38px; padding: 0 13px; border: 0; border-radius: 9px; color: white; background: var(--red); font-size: 11px; font-weight: 700; }
+    .red-button:hover { background: var(--red-dark); }
+    .tool-result { margin-top: 12px; color: #a5362c; font-weight: 700; font-size: 12px; }
+    .greeting-maker { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .greeting-maker input { flex: 1 1 180px; min-width: 0; height: 39px; border: 1px solid var(--line); border-radius: 9px; padding: 0 10px; }
+    .firework-button {
+      position: fixed; z-index: 9; left: 22px; bottom: 22px; display: grid; place-items: center;
+      width: 58px; height: 58px; border: 2px solid #ffd66f; border-radius: 50%; color: #ffe7a7;
+      background: radial-gradient(circle at 35% 25%, #f05242, #b91826 78%); font-size: 25px;
+      box-shadow: 0 8px 24px rgba(133,29,25,.35); transition: transform .18s;
+    }
+    .firework-button:hover { transform: scale(1.08) rotate(-9deg); }
+    .firework-canvas { position: fixed; z-index: 8; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .toast { position: fixed; z-index: 12; left: 50%; bottom: 25px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: #6f2c24; color: white; padding: 11px 16px; border-radius: 99px; font-size: 12px; transition: .2s; box-shadow: var(--shadow); }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .page-footer { padding: 23px 0; background: #f5e5c7; color: #8b7058; text-align: center; font-size: 10px; }
+    @media (max-width: 1000px) {
+      .character { width: 155px; top: 430px; }
+      .boy { left: 1%; }
+      .girl { right: 1%; }
+      .quick-tools { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 600px); }
+      .season { min-height: 0; padding-bottom: 100px; }
+      .season:before { top: 145px; width: 400px; height: 400px; }
+      .roof { width: 64vw; height: 235px; top: 45px; opacity: .75; }
+      .roof-left { left: -20px; }
+      .roof-right { right: -20px; }
+      .branch { width: 43vw; top: 86px; }
+      .branch-left { left: -34px; }
+      .branch-right { right: -30px; }
+      .lantern { top: 156px; width: 48px; height: 83px; }
+      .hero { padding: 143px 0 29px; }
+      .hero-script { font-size: clamp(25px, 6vw, 34px); }
+      .hero-title { font-size: clamp(51px, 12vw, 75px); margin-bottom: 7px; }
+      .season-ribbon { margin: 4px 0 12px; font-size: 9px; }
+      .date-card { padding: 13px 12px; }
+      .date-card h2 { font-size: 12px; }
+      .date-card p { font-size: 10px; }
+      .date-card .days-line { font-size: 11px; }
+      .countdown { gap: 7px; margin-top: 13px; }
+      .count-card { min-height: 100px; border-radius: 12px; }
+      .count-card:before { inset: 4px; border-radius: 9px; }
+      .count-label { font-size: 9px; letter-spacing: .1em; }
+      .count-number { font-size: clamp(35px, 10vw, 49px); margin-top: 7px; }
+      .count-sticker { font-size: 15px; right: 6px; bottom: 5px; }
+      .hero-wish { margin-top: 17px; font-size: 22px; }
+      .hero-note { font-size: 9px; }
+      .character { width: clamp(85px, 24vw, 145px); top: auto; bottom: 16px; opacity: .94; }
+      .boy { left: -12px; }
+      .girl { right: -12px; }
+      .scene-ground { height: 90px; }
+      .scene-ground:before { height: 90px; bottom: -58px; }
+      .scene-ground:after { bottom: 4px; font-size: 10px; letter-spacing: 9px; }
+      .wish-panel { min-height: 81px; margin: 0 auto 27px; padding: 10px; grid-template-columns: 35px minmax(0,1fr) 93px; gap: 7px; }
+      .wish-flower { font-size: 29px; }
+      .wish-copy .label { font-size: 8px; }
+      .wish-copy p { font-size: 15px; line-height: 1.35; }
+      .wish-cat-art span:first-child { font-size: 20px; }
+      .wish-cat-art span:last-child { font-size: 11px; }
+      .round-button { width: 33px; height: 33px; }
+      .content { padding: 34px 0 55px; }
+      .section { margin-bottom: 37px; }
+      .section-heading { align-items: flex-start; }
+      .section-heading h2 { font-size: 23px; }
+      .section-heading p { font-size: 11px; }
+      .today-pill { font-size: 9px; padding: 7px 9px; }
+      .quick-tools { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+      .tool-card { min-height: 128px; padding: 13px; }
+      .tool-card h3 { margin-top: 9px; font-size: 11px; }
+      .feature-grid { grid-template-columns: 1fr; gap: 13px; }
+      .feature-panel { padding: 17px; }
+      .calendar-day { min-height: 43px; }
+      .date-info-grid { gap:6px; }
+      .info-card { padding:8px; }
+      .info-card h4 { font-size:9px; }
+      .info-card p { font-size:9px; }
+      .firework-button { width: 51px; height: 51px; left: 13px; bottom: 13px; font-size: 22px; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 22px); }
+      .countdown { gap: 5px; }
+      .count-card { min-height: 89px; }
+      .count-number { font-size: 34px; }
+      .count-sticker { font-size: 13px; }
+      .calculator { grid-template-columns: 1fr 1fr; }
+      .calculator .red-button { grid-column: 1 / -1; }
+      .wish-panel { width: calc(100% - 22px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="season" id="home" aria-label="Đếm ngược Tết Nguyên Đán 2027">
+    <svg class="roof roof-left" viewBox="0 0 620 360" aria-hidden="true">
+      <defs><linearGradient id="roofTile" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9f2926"/><stop offset=".48" stop-color="#c64a35"/><stop offset="1" stop-color="#7e2625"/></linearGradient></defs>
+      <path d="M-25 150 280 10l300 145-18 25L280 55 0 188Z" fill="#6d3029"/>
+      <path d="M-35 140 280-4l310 145-20 23L280 37-15 177Z" fill="url(#roofTile)" stroke="#d99b42" stroke-width="4"/>
+      <path d="M0 154 280 24l278 130M40 166 280 53l240 112M88 173 280 78l192 96M137 177 280 104l140 75" fill="none" stroke="#edb65a" stroke-width="3" opacity=".8"/>
+      <path d="M-18 178 280 42l304 137-20 15L280 68 0 195Z" fill="#982d28" stroke="#efbd67" stroke-width="3"/>
+      <path d="M-5 188 280 62l287 131-9 13L280 83 7 202Z" fill="#682d28"/>
+      <path d="M40 153v11m39-31v12m42-32v12m43-31v12m43-34v12m44-38v12m47-33v12m49 10v12m45 9v12m45 10v12m43 10v12" stroke="#f1c36d" stroke-width="2" opacity=".72"/>
+    </svg>
+    <svg class="roof roof-right" viewBox="0 0 620 360" aria-hidden="true">
+      <path d="M-25 150 280 10l300 145-18 25L280 55 0 188Z" fill="#6d3029"/>
+      <path d="M-35 140 280-4l310 145-20 23L280 37-15 177Z" fill="#b63a30" stroke="#d99b42" stroke-width="4"/>
+      <path d="M0 154 280 24l278 130M40 166 280 53l240 112M88 173 280 78l192 96M137 177 280 104l140 75" fill="none" stroke="#edb65a" stroke-width="3" opacity=".8"/>
+      <path d="M-18 178 280 42l304 137-20 15L280 68 0 195Z" fill="#982d28" stroke="#efbd67" stroke-width="3"/>
+      <path d="M-5 188 280 62l287 131-9 13L280 83 7 202Z" fill="#682d28"/>
+    </svg>
+
+    <svg class="branch branch-left" viewBox="0 0 430 280" aria-hidden="true">
+      <g fill="none" stroke="#68442b" stroke-linecap="round">
+        <path d="M4 13Q85 79 183 122t224 130" stroke-width="8"/><path d="M94 82Q99 47 142 24M159 111q4-43 50-65M224 143q40-5 73-43M288 180q-4 38 24 61M345 215q31-1 48-31M119 94q-25 3-48-20" stroke-width="4"/>
+      </g>
+      <g fill="#f3c333" stroke="#d79c1c" stroke-width="1">
+        <g transform="translate(137 28)"><circle r="13"/><circle cx="-10" cy="-4" r="8"/><circle cx="10" cy="-4" r="8"/><circle cx="-7" cy="8" r="8"/><circle cx="7" cy="8" r="8"/><circle r="3" fill="#9d5127"/></g>
+        <g transform="translate(206 44) scale(.8)"><circle r="13"/><circle cx="-10" cy="-4" r="8"/><circle cx="10" cy="-4" r="8"/><circle cx="-7" cy="8" r="8"/><circle cx="7" cy="8" r="8"/><circle r="3" fill="#9d5127"/></g>
+        <g transform="translate(299 96) scale(.9)"><circle r="13"/><circle cx="-10" cy="-4" r="8"/><circle cx="10" cy="-4" r="8"/><circle cx="-7" cy="8" r="8"/><circle cx="7" cy="8" r="8"/><circle r="3" fill="#9d5127"/></g>
+        <g transform="translate(358 183)"><circle r="13"/><circle cx="-10" cy="-4" r="8"/><circle cx="10" cy="-4" r="8"/><circle cx="-7" cy="8" r="8"/><circle cx="7" cy="8" r="8"/><circle r="3" fill="#9d5127"/></g>
+        <g transform="translate(76 61) scale(.7)"><circle r="13"/><circle cx="-10" cy="-4" r="8"/><circle cx="10" cy="-4" r="8"/><circle cx="-7" cy="8" r="8"/><circle cx="7" cy="8" r="8"/><circle r="3" fill="#9d5127"/></g>
+        <g transform="translate(245 153) scale(.75)"><circle r="13"/><circle cx="-10" cy="-4" r="8"/><circle cx="10" cy="-4" r="8"/><circle cx="-7" cy="8" r="8"/><circle cx="7" cy="8" r="8"/><circle r="3" fill="#9d5127"/></g>
+      </g>
+      <g fill="#9eb75e"><ellipse cx="106" cy="59" rx="14" ry="5" transform="rotate(-32 106 59)"/><ellipse cx="264" cy="83" rx="15" ry="5" transform="rotate(25 264 83)"/><ellipse cx="321" cy="205" rx="14" ry="5" transform="rotate(-28 321 205)"/></g>
+    </svg>
+    <svg class="branch branch-right" viewBox="0 0 430 280" aria-hidden="true">
+      <path d="M4 13Q85 79 183 122t224 130M94 82Q99 47 142 24M159 111q4-43 50-65M224 143q40-5 73-43M288 180q-4 38 24 61M345 215q31-1 48-31" fill="none" stroke="#68442b" stroke-linecap="round" stroke-width="6"/>
+      <g fill="#f5c83f" stroke="#d79c1c">
+        <g transform="translate(137 28)"><circle r="13"/><circle cx="-10" cy="-4" r="8"/><circle cx="10" cy="-4" r="8"/><circle cx="-7" cy="8" r="8"/><circle cx="7" cy="8" r="8"/><circle r="3" fill="#9d5127"/></g>
+        <g transform="translate(206 44) scale(.8)"><circle r="13"/><circle cx="-10" cy="-4" r="8"/><circle cx="10" cy="-4" r="8"/><circle cx="-7" cy="8" r="8"/><circle cx="7" cy="8" r="8"/><circle r="3" fill="#9d5127"/></g>
+        <g transform="translate(299 96) scale(.9)"><circle r="13"/><circle cx="-10" cy="-4" r="8"/><circle cx="10" cy="-4" r="8"/><circle cx="-7" cy="8" r="8"/><circle cx="7" cy="8" r="8"/><circle r="3" fill="#9d5127"/></g>
+        <g transform="translate(358 183)"><circle r="13"/><circle cx="-10" cy="-4" r="8"/><circle cx="10" cy="-4" r="8"/><circle cx="-7" cy="8" r="8"/><circle cx="7" cy="8" r="8"/><circle r="3" fill="#9d5127"/></g>
+        <g transform="translate(76 61) scale(.7)"><circle r="13"/><circle cx="-10" cy="-4" r="8"/><circle cx="10" cy="-4" r="8"/><circle cx="-7" cy="8" r="8"/><circle cx="7" cy="8" r="8"/><circle r="3" fill="#9d5127"/></g>
+      </g>
+    </svg>
+    <svg class="lantern lantern-one" viewBox="0 0 80 130" aria-hidden="true">
+      <path d="M40 0v19" stroke="#87512b" stroke-width="3"/><path d="M26 17h28" stroke="#d49b36" stroke-width="3"/>
+      <path d="M18 29q22-20 44 0v47q-22 24-44 0Z" fill="#c91f2d" stroke="#f3c75e" stroke-width="3"/>
+      <path d="M22 39h36M20 66h40" stroke="#f3c75e" stroke-width="2"/>
+      <text x="40" y="58" text-anchor="middle" fill="#ffdf81" font-size="19" font-family="serif">春</text>
+      <path d="M25 79q15 14 30 0M40 88v22m-9-2 9 10 9-10" fill="none" stroke="#d99c36" stroke-width="3"/>
+    </svg>
+    <svg class="lantern lantern-two" viewBox="0 0 80 130" aria-hidden="true">
+      <path d="M40 0v19" stroke="#87512b" stroke-width="3"/><path d="M26 17h28" stroke="#d49b36" stroke-width="3"/>
+      <path d="M18 29q22-20 44 0v47q-22 24-44 0Z" fill="#d82e31" stroke="#f3c75e" stroke-width="3"/>
+      <path d="M22 39h36M20 66h40" stroke="#f3c75e" stroke-width="2"/>
+      <text x="40" y="58" text-anchor="middle" fill="#ffdf81" font-size="19" font-family="serif">福</text>
+      <path d="M25 79q15 14 30 0M40 88v22m-9-2 9 10 9-10" fill="none" stroke="#d99c36" stroke-width="3"/>
+    </svg>
+
+    <canvas class="petal-canvas" id="petals" aria-hidden="true"></canvas>
+    <div class="hero">
+      <p class="hero-script">Còn bao nhiêu ngày nữa đến</p>
+      <h1 class="hero-title">Tết <span class="year">2027</span>?</h1>
+      <div class="season-ribbon">Xuân Đinh Mùi · 2027</div>
+      <div class="date-card">
+        <h2 id="countdownHeading">Đếm ngược Tết Nguyên Đán Đinh Mùi</h2>
+        <p id="targetLine">📅 Tết Nguyên Đán: 06/02/2027 · 00:00 (GMT+7)</p>
+        <p id="todayLine">Hôm nay: Đang cập nhật…</p>
+        <p class="days-line" id="daysLine">Hôm nay còn … ngày nữa đến Tết Nguyên Đán 2027</p>
+        <div class="countdown-editor" id="countdownEditor">
+          <button class="countdown-editor-trigger" id="toggleCountdownEditor" type="button" aria-expanded="false" aria-controls="countdownPopover" aria-haspopup="dialog">🗓 Chỉnh ngày giờ</button>
+          <div class="target-popover" id="countdownPopover" role="dialog" aria-label="Chỉnh ngày giờ đếm ngược" hidden>
+            <form class="target-form" id="countdownForm">
+              <div class="target-fields">
+                <label for="targetDate">Ngày / tháng / năm
+                  <input id="targetDate" type="date" min="1900-01-01" max="9999-12-31" required>
+                </label>
+                <label for="targetTime">Giờ (GMT+7)
+                  <input id="targetTime" type="time" step="60" required>
+                </label>
+              </div>
+              <p class="target-status" id="targetStatus" aria-live="polite">Thời gian được tính theo múi giờ Việt Nam (Asia/Ho_Chi_Minh).</p>
+              <div class="target-actions">
+                <button type="submit">Áp dụng thời gian</button>
+                <button type="button" id="resetCountdown">Đặt lại Tết 2027</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="countdown" id="countdown" role="timer" aria-label="Đếm ngược đến Tết 2027">
+        <div class="count-card"><span class="count-label">NGÀY</span><span class="count-number" id="days">000</span><span class="count-sticker" aria-hidden="true">🗓️</span></div>
+        <div class="count-card"><span class="count-label">GIỜ</span><span class="count-number" id="hours">00</span><span class="count-sticker" aria-hidden="true">🏮</span></div>
+        <div class="count-card"><span class="count-label">PHÚT</span><span class="count-number" id="minutes">00</span><span class="count-sticker" aria-hidden="true">🐱</span></div>
+        <div class="count-card"><span class="count-label">GIÂY</span><span class="count-number" id="seconds">00</span><span class="count-sticker" aria-hidden="true">🌼</span></div>
+      </div>
+      <p class="hero-wish">Chúc Mừng Năm Mới – Vạn Sự Như Ý!</p>
+      <p class="hero-note">Chúc bạn một mùa xuân bình an, sum vầy và ngập tràn may mắn.</p>
+    </div>
+
+    <svg class="character boy" viewBox="0 0 220 270" role="img" aria-label="Bé trai mặc áo dài đỏ cầm bao lì xì">
+      <ellipse cx="108" cy="253" rx="66" ry="10" fill="#9f6334" opacity=".17"/>
+      <path d="M61 111q-18 21-16 60l13 42h100l12-48q4-32-14-55l-42-17Z" fill="#bd2029" stroke="#94151d" stroke-width="3"/>
+      <path d="m88 109 22 17 21-18 15 19-17 20 9 64H84l13-64-17-20Z" fill="#df3436"/>
+      <path d="m98 111 12 13 12-13-5 21h-14Z" fill="#ffe1a0"/>
+      <path d="M79 204h35v38H77q-13-3-7-17Z" fill="#df3436"/><path d="M113 204h34l8 24q-1 11-14 14h-29Z" fill="#bd2029"/>
+      <path d="M72 237q12-8 29 1l4 10H67q-5-5 5-11Zm47 0q17-9 31 1l7 10h-42Z" fill="#67382a"/>
+      <path d="M55 126q-16 6-14 30l15 19 10-10-8-16 11-9Zm103 0q18 5 17 24l-8 17-11-7 4-13-10-10Z" fill="#f4cba0"/>
+      <circle cx="109" cy="68" r="47" fill="#ffd7b1"/>
+      <path d="M64 68q-7-53 45-56 49-3 49 48-20-9-29-28-15 17-63 13Z" fill="#34251f"/>
+      <path d="M69 62q0-30 25-42M143 28q14 10 16 31" fill="none" stroke="#34251f" stroke-width="9" stroke-linecap="round"/>
+      <path d="M88 72q7-8 14 0m18 0q7-8 14 0" fill="none" stroke="#4b2d26" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="83" cy="82" rx="8" ry="5" fill="#f59b83"/><ellipse cx="137" cy="82" rx="8" ry="5" fill="#f59b83"/>
+      <path d="M102 91q8 8 16 0" fill="none" stroke="#a8493e" stroke-width="3" stroke-linecap="round"/>
+      <path d="M159 155q28 4 25 29l-28 5-7-19Z" fill="#f4cba0"/>
+      <path d="M161 159q20-9 34 8l-3 33q-19 8-36-5Z" fill="#d62c34" stroke="#f0c05e" stroke-width="3"/>
+      <text x="177" y="185" text-anchor="middle" font-size="16" fill="#ffe19a" font-family="serif">福</text>
+      <path d="M74 144q14 8 28 1" stroke="#f5c65e" stroke-width="3" fill="none"/>
+    </svg>
+    <svg class="character girl" viewBox="0 0 230 280" role="img" aria-label="Bé gái mặc áo dài đỏ cầm cành mai vàng">
+      <ellipse cx="116" cy="262" rx="69" ry="10" fill="#9f6334" opacity=".17"/>
+      <path d="M66 119q-19 17-21 50l12 51h119l11-51q1-29-20-51l-50-14Z" fill="#d33136" stroke="#9e2027" stroke-width="3"/>
+      <path d="m91 111 25 17 22-18 16 18-17 24 11 67H91l13-67-18-22Z" fill="#ed4540"/>
+      <path d="m105 112 11 14 12-14-4 21h-16Z" fill="#ffe4a8"/>
+      <path d="M80 214h35v34H75q-10-6-4-17Zm36 0h38l9 23q-4 11-18 12h-29Z" fill="#c92b32"/>
+      <path d="M71 244q14-7 29 1l6 10H65q-3-5 6-11Zm49 1q17-8 31 0l8 10h-43Z" fill="#693b2c"/>
+      <circle cx="116" cy="69" r="47" fill="#ffdbbc"/>
+      <path d="M68 68q-4-47 42-54 44-5 54 37 2 14-8 20-8-27-23-32-14 23-61 24Z" fill="#30231f"/>
+      <path d="M72 47q-19 7-14 30 3 12 11 17m96-41q17 8 8 28-4 9-12 12" fill="#30231f"/>
+      <path d="M75 41q-12-19 2-23 13-4 17 14m65 8q18-20 25-7 5 10-14 19" fill="#30231f"/>
+      <circle cx="83" cy="52" r="10" fill="#e6433f" stroke="#ffda7c" stroke-width="3"/><circle cx="157" cy="52" r="10" fill="#e6433f" stroke="#ffda7c" stroke-width="3"/>
+      <path d="M95 73q7-8 14 0m17 0q7-8 14 0" fill="none" stroke="#4b2d26" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="89" cy="84" rx="8" ry="5" fill="#f59b83"/><ellipse cx="145" cy="84" rx="8" ry="5" fill="#f59b83"/>
+      <path d="M109 94q8 7 16 0" fill="none" stroke="#a8493e" stroke-width="3" stroke-linecap="round"/>
+      <path d="M162 157q20 9 14 29l-15 11-9-12 8-11-9-10Z" fill="#ffdbbc"/>
+      <path d="M171 180q20-55 39-77" fill="none" stroke="#6b4931" stroke-width="4" stroke-linecap="round"/>
+      <path d="M180 151q-17-16-5-22 12-4 10 16 5-20 17-12 9 9-8 19 21-7 22 5 0 12-23 5 18 12 8 22-10 8-16-15-1 21-14 19-12-2-2-25-15 17-24 8-7-8 13-20Z" fill="#f4c83d" stroke="#d59d25" stroke-width="1"/>
+      <circle cx="181" cy="148" r="5" fill="#d59426"/>
+    </svg>
+    <img class="character boy" src="assets/tet-boy.png" alt="Bé trai mặc áo dài đỏ cầm bao lì xì" decoding="async">
+    <img class="character girl" src="assets/tet-girl.png" alt="Bé gái mặc áo dài đỏ cầm cành mai vàng" decoding="async">
+    <div class="scene-ground" aria-hidden="true"></div>
+  </section>
+
+  <div class="wish-panel" id="blessings">
+    <div class="wish-flower" aria-hidden="true">🌸</div>
+    <div class="wish-copy">
+      <span class="label">Lời chúc đầu xuân</span>
+      <p id="wishText">Năm mới an khang, vạn điều như ý, gia đình sum vầy và hạnh phúc đong đầy!</p>
+    </div>
+    <div class="wish-right">
+      <div class="wish-cat-art" aria-label="Mèo nằm ngủ trên bánh chưng"><span>😴🐈</span><span>🟩🟩</span></div>
+      <div class="wish-controls"><button class="round-button" id="newWish" type="button" aria-label="Đổi lời chúc">↻</button><small>Đổi lời chúc</small></div>
+    </div>
+  </div>
+
+  <main class="content">
+    <section class="section wrap" id="tools">
+      <div class="section-heading">
+        <div><div class="section-eyebrow">Xuân thêm rộn ràng</div><h2>Tiện ích ngày Tết</h2><p>Một chút tiện lợi và niềm vui cho những ngày đoàn viên.</p></div>
+        <span class="today-pill" id="todayPill">🌼 Xuân Đinh Mùi 2027</span>
+      </div>
+      <div class="quick-tools">
+        <a class="tool-card" href="#calendar"><span class="tool-icon">📅</span><h3>Lịch vạn niên hôm nay</h3><p>Xem ngày âm, can chi và giờ hoàng đạo.</p></a>
+        <a class="tool-card" href="#games"><span class="tool-icon">🧩</span><h3>Trò chơi Tết</h3><p>Ô Ăn Quan, đua ngựa và nối chữ vui.</p></a>
+        <a class="tool-card" href="#lixi"><span class="tool-icon">🧧</span><h3>Máy tính lì xì</h3><p>Chia ngân sách mừng tuổi thật khéo.</p></a>
+        <a class="tool-card" href="#greeting"><span class="tool-icon">🎨</span><h3>Tạo ảnh lời chúc</h3><p>Tải thiệp Tết xinh xắn để gửi người thân.</p></a>
+        <a class="tool-card" href="#blessings"><span class="tool-icon">💌</span><h3>Kho lời chúc Tết</h3><p>Gửi lời chúc hay đến mọi nhà.</p></a>
+      </div>
+    </section>
+
+    <section class="section wrap games-section" id="games">
+      <div class="section-heading">
+        <div><div class="section-eyebrow">Dân gian · Đầu óc · Giải trí</div><h2>Chọn một trò, vui một chút</h2><p>Chơi ngay trên trình duyệt, không cần cài đặt. Rủ cả nhà cùng thử vận may đầu xuân.</p></div>
+        <span class="today-pill">🎮 3 trò chơi ngày Tết</span>
+      </div>
+      <div class="game-catalog">
+        <button class="game-card featured" type="button" data-open-game="quan">
+          <span class="game-card-art" aria-hidden="true"><span class="seed-board-art"><span>🫘</span><span>🥚</span><span>🫘</span><span>🥚</span><span>🫘</span><span>🥚</span><span>🫘</span><span>🥚</span><span>🫘</span><span>🥚</span></span></span>
+          <span class="game-card-copy"><span class="game-eyebrow">Dân gian · Đấu trí</span><h3>Ô Ăn Quan</h3><p>Rải quân, chớp thời cơ ăn Quan. Chơi với máy, hai người cùng máy hoặc nối mạng với bạn.</p><span class="game-play">Chơi ngay <span aria-hidden="true">→</span></span></span>
+        </button>
+        <button class="game-card runner-card" type="button" data-open-game="runner">
+          <span class="game-card-art horse-art" aria-hidden="true">🐎</span>
+          <span class="game-card-copy"><span class="game-eyebrow">Endless runner · 3D</span><h3>Ngựa Phi Đón Tết</h3><p>Nhảy qua chướng ngại, chạy thật xa để lập kỷ lục mùa xuân.</p><span class="game-play">Chơi ngay <span aria-hidden="true">→</span></span></span>
+        </button>
+        <button class="game-card word-card" type="button" data-open-game="words">
+          <span class="game-card-art" aria-hidden="true"><span class="word-art">Nối<br>Chữ</span></span>
+          <span class="game-card-copy"><span class="game-eyebrow">Đầu óc · Tiếng Việt</span><h3>Nối Chữ</h3><p>Nối từ cuối thành từ đầu, chạy đua với đồng hồ và giữ mạch liên tưởng.</p><span class="game-play">Chơi ngay <span aria-hidden="true">→</span></span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section wrap" id="calendar">
+      <div class="section-heading">
+        <div><div class="section-eyebrow">Ngày lành tháng tốt</div><h2>Lịch Âm – Dương</h2><p>Ngày âm lịch được tính theo lịch Việt Nam (múi giờ UTC+7), chuyển đổi trực tiếp ngay trên trình duyệt.</p></div>
+        <span class="today-pill" id="lunarTodayPill">Âm lịch hôm nay</span>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-panel">
+          <h3>Lịch tháng</h3><p class="sub">Chọn một ngày để xem ngày âm và thông tin can chi.</p>
+          <div class="month-controls">
+            <button type="button" id="previousMonth" aria-label="Tháng trước">‹</button>
+            <span class="month-title" id="monthTitle"></span>
+            <button type="button" id="nextMonth" aria-label="Tháng sau">›</button>
+            <select class="form-control" id="calendarYear" aria-label="Năm dương lịch"></select>
+          </div>
+          <div class="calendar-grid" id="calendarGrid" aria-label="Lịch tháng"></div>
+          <div class="calendar-detail" id="calendarDetail" aria-live="polite"></div>
+        </div>
+        <div class="feature-panel day-info-panel">
+          <div class="day-info-heading"><span class="day-info-icon">☀</span><div><h3>Thông tin chi tiết ngày</h3><p id="selectedDayCaption">Đang xem ngày hôm nay</p></div><span class="good-day-badge" id="dayBadge">Hoàng đạo</span></div>
+          <p class="calendar-note">Thông tin giờ tốt, trực ngày, hướng xuất hành mang tính tham khảo theo lịch dân gian.</p>
+          <div class="date-info-grid">
+            <article class="info-card"><h4>📅 Can chi ngày, tháng, năm</h4><p id="infoCanChi"></p></article>
+            <article class="info-card"><h4>☀ Tiết khí &amp; ngũ hành</h4><p id="infoSolar"></p></article>
+            <article class="info-card"><h4>☷ Trực ngày (Thập Nhị Trực)</h4><p id="infoTruc"></p></article>
+            <article class="info-card"><h4>☆ Sao ngày</h4><p id="infoSao"></p></article>
+            <article class="info-card"><h4>☼ Giờ Hoàng Đạo (giờ tốt)</h4><p id="infoGoodHours"></p></article>
+            <article class="info-card"><h4>☾ Giờ Hắc Đạo (giờ xấu)</h4><p id="infoBadHours"></p></article>
+            <article class="info-card"><h4>◉ Hướng xuất hành</h4><p id="infoDirection"></p></article>
+            <article class="info-card"><h4>⬡ Tuổi xung với ngày</h4><p id="infoConflict"></p></article>
+            <article class="info-card wide"><h4>✓ Việc nên làm (theo Trực)</h4><p id="infoGoodActivities"></p></article>
+            <article class="info-card wide"><h4>! Việc nên tránh</h4><p id="infoAvoidActivities"></p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="lixi">
+      <div class="section-heading">
+        <div><div class="section-eyebrow">Trao nhau may mắn</div><h2>Chuẩn bị phong bao đỏ</h2><p>Tính nhanh mức lì xì dự kiến cho danh sách người thân của bạn.</p></div>
+      </div>
+      <div class="feature-panel">
+        <div class="calculator">
+          <label for="lixiPeople">Số phong bao<input id="lixiPeople" type="number" min="1" max="10000" value="10" inputmode="numeric"></label>
+          <label for="lixiBudget">Ngân sách (VNĐ)<input id="lixiBudget" type="number" min="0" step="10000" value="1000000" inputmode="numeric"></label>
+          <button type="button" class="red-button" id="calculateLixi">Tính lì xì</button>
+        </div>
+        <div class="tool-result" id="lixiResult" aria-live="polite">Mỗi phong bao khoảng 100.000 ₫</div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="greeting">
+      <div class="section-heading">
+        <div><div class="section-eyebrow">Trao gửi chân tình</div><h2>Tạo ảnh lời chúc</h2><p>Viết lời chúc của riêng bạn và tải về tấm thiệp xuân để chia sẻ.</p></div>
+      </div>
+      <div class="feature-panel">
+        <div class="greeting-maker">
+          <label for="greetingInput" class="sr-only">Lời chúc trên thiệp</label>
+          <input id="greetingInput" maxlength="70" value="An khang thịnh vượng · Vạn sự như ý" placeholder="Nhập lời chúc của bạn">
+          <button class="red-button" type="button" id="downloadGreeting">Tạo &amp; tải ảnh 🌼</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="game-overlay" id="gameOverlay" aria-hidden="true">
+    <section class="game-window" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+      <button class="game-close" id="closeGame" type="button" aria-label="Đóng trò chơi">×</button>
+
+      <div class="game-view" id="setupView">
+        <div class="setup-grid">
+          <div class="setup-intro">
+            <div class="setup-medallion" id="setupIcon" aria-hidden="true">🪷</div>
+            <div class="game-eyebrow" id="setupEyebrow">Trò chơi dân gian</div>
+            <h2 id="setupTitle">Ô Ăn Quan</h2>
+            <p id="setupDescription">Rải khéo, chớp chuẩn, ăn trọn hai Quan.</p>
+            <div class="record-pills"><span id="bestRecord">Kỷ lục: 0</span><span id="playedRecord">Số ván: 0</span></div>
+          </div>
+          <div class="game-config">
+            <p class="config-title" id="configTitle">Chọn mức độ</p>
+            <div class="difficulty-row" id="difficultyRow">
+              <button class="difficulty active" type="button" data-level="easy"><span class="emoji">🌱</span><strong>Dễ</strong><small>Thư giãn</small></button>
+              <button class="difficulty" type="button" data-level="normal"><span class="emoji">🧧</span><strong>Vừa</strong><small>Thử thách</small></button>
+              <button class="difficulty" type="button" data-level="hard"><span class="emoji">🐉</span><strong>Khó</strong><small>Cao thủ</small></button>
+            </div>
+            <button class="config-button gold" id="startGame" type="button">▷ Bắt đầu</button>
+            <div class="config-dual">
+              <button class="config-button" id="friendGame" type="button">♧ Chơi với bạn</button>
+              <button class="config-button" id="onlineGame" type="button">⌁ Chơi online</button>
+            </div>
+            <div class="config-links">
+              <button type="button" id="showHistory">◴ Lịch sử đấu</button>
+              <button type="button" id="showRules">ⓘ Cách chơi</button>
+              <button type="button" id="shareGame">♧ Chia sẻ game</button>
+            </div>
+            <div class="rules hidden" id="historyPanel"><strong>Lịch sử gần đây</strong><div id="historyList"></div></div>
+            <details class="rules" id="setupRules">
+              <summary>Luật chơi Ô Ăn Quan</summary>
+              <ol>
+                <li>Mỗi bên chọn một ô dân có quân và rải lần lượt từng quân theo một hướng.</li>
+                <li>Nếu ô kế tiếp trống, ăn quân ở ô tiếp theo; tiếp tục ăn khi gặp ô trống liên tiếp.</li>
+                <li>Mỗi Quan được tính 10 điểm. Khi cả một hàng hết quân, ván kết thúc và quân còn lại được tính cho chủ hàng.</li>
+                <li>Chọn ô của mình rồi chọn hướng rải. Trong chế độ hai người, thay phiên chơi trên cùng thiết bị.</li>
+              </ol>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-view online-pane hidden" id="onlineView">
+        <h2>Kết nối bạn chơi</h2>
+        <p>Chế độ này kết nối trực tiếp hai trình duyệt bằng WebRTC, không cần tài khoản hay máy chủ ứng dụng. Chủ phòng gửi Offer cho bạn; người chơi còn lại tạo Answer rồi gửi trả lại. Hai bên cần trực tuyến cùng lúc; một số mạng NAT nghiêm ngặt có thể không kết nối được.</p>
+        <button class="config-button gold" id="createRoom" type="button">Tạo phòng mới (Offer)</button>
+        <label for="roomOffer">Mã mời / Offer</label><textarea id="roomOffer" spellcheck="false" placeholder="Offer sẽ xuất hiện ở đây hoặc dán mã mời của bạn bè"></textarea>
+        <div class="config-dual"><button class="config-button" id="copyOffer" type="button">Sao chép Offer</button><button class="config-button" id="joinRoom" type="button">Tham gia &amp; tạo Answer</button></div>
+        <label for="roomAnswer">Answer của bạn bè / Answer trả lời</label><textarea id="roomAnswer" spellcheck="false" placeholder="Dán Answer của đối thủ ở đây hoặc gửi Answer này cho chủ phòng"></textarea>
+        <div class="config-dual"><button class="config-button" id="copyAnswer" type="button">Sao chép Answer</button><button class="config-button gold" id="acceptAnswer" type="button">Kết nối phòng</button></div>
+        <p id="onlineStatus" role="status">Chưa kết nối.</p>
+        <button class="config-button" id="backToSetup" type="button">← Quay lại</button>
+      </div>
+
+      <div class="game-view hidden" id="quanView">
+        <div class="game-topbar">
+          <button class="game-icon-button" type="button" data-back-setup aria-label="Quay lại cài đặt">←</button>
+          <div class="game-top-title"><h2>Ô Ăn Quan</h2><span id="gameModeLabel">Đinh Mùi · Đấu trí dân gian</span></div>
+          <div><button class="game-icon-button" id="undoMove" type="button" aria-label="Đi lại">↶</button><button class="game-icon-button" id="hintMove" type="button" aria-label="Gợi ý">✦</button><button class="game-icon-button" id="pauseGame" type="button" aria-label="Tạm dừng">Ⅱ</button></div>
+        </div>
+        <div class="scoreboard">
+          <div class="score-box" id="scoreTop"><span><span id="topPlayerName">Máy</span><br><small>🫘 <b id="topDân">25</b> · 🪷 <b id="topQuan">0</b></small></span><strong id="topScore">0</strong></div>
+          <div class="move-clock"><strong id="gameClock">00:00</strong><small id="turnLabel">Lượt của bạn</small></div>
+          <div class="score-box current" id="scoreBottom"><span><span id="bottomPlayerName">Bạn</span><br><small>🫘 <b id="bottomDân">25</b> · 🪷 <b id="bottomQuan">0</b></small></span><strong id="bottomScore">0</strong></div>
+        </div>
+        <div class="board-frame">
+          <div class="board-grid" id="quanBoard" aria-label="Bàn cờ Ô Ăn Quan">
+            <button class="pit quan" type="button" data-pit="0" aria-label="Ô Quan bên trái"><span class="pit-name">QUAN</span><span class="seeds"></span><span class="pit-count">1</span></button>
+            <button class="pit" type="button" data-pit="11" aria-label="Ô dân 1 của máy"><span class="seeds"></span><span class="pit-count">5</span></button>
+            <button class="pit" type="button" data-pit="10" aria-label="Ô dân 2 của máy"><span class="seeds"></span><span class="pit-count">5</span></button>
+            <button class="pit" type="button" data-pit="9" aria-label="Ô dân 3 của máy"><span class="seeds"></span><span class="pit-count">5</span></button>
+            <button class="pit" type="button" data-pit="8" aria-label="Ô dân 4 của máy"><span class="seeds"></span><span class="pit-count">5</span></button>
+            <button class="pit" type="button" data-pit="7" aria-label="Ô dân 5 của máy"><span class="seeds"></span><span class="pit-count">5</span></button>
+            <button class="pit quan" type="button" data-pit="6" aria-label="Ô Quan bên phải"><span class="pit-name">QUAN</span><span class="seeds"></span><span class="pit-count">1</span></button>
+            <button class="pit" type="button" data-pit="1" aria-label="Ô dân 1 của bạn"><span class="seeds"></span><span class="pit-count">5</span></button>
+            <button class="pit" type="button" data-pit="2" aria-label="Ô dân 2 của bạn"><span class="seeds"></span><span class="pit-count">5</span></button>
+            <button class="pit" type="button" data-pit="3" aria-label="Ô dân 3 của bạn"><span class="seeds"></span><span class="pit-count">5</span></button>
+            <button class="pit" type="button" data-pit="4" aria-label="Ô dân 4 của bạn"><span class="seeds"></span><span class="pit-count">5</span></button>
+            <button class="pit" type="button" data-pit="5" aria-label="Ô dân 5 của bạn"><span class="seeds"></span><span class="pit-count">5</span></button>
+          </div>
+        </div>
+        <p class="board-message" id="boardMessage" aria-live="polite">Bạn chọn một ô rồi chọn hướng rải quân.</p>
+        <div class="board-toolbar move-directions hidden" id="moveDirections"><button type="button" data-direction="-1">← Rải ngược</button><button type="button" data-direction="1">Rải thuận →</button></div>
+        <div class="board-toolbar">
+          <button type="button" id="soundGame">♫ Âm thanh: bật</button>
+          <button type="button" id="rulesGame">ⓘ Luật chơi</button>
+          <button type="button" id="restartGame">↻ Chơi lại</button>
+          <button type="button" data-back-setup>⌂ Cài đặt</button>
+        </div>
+        <p class="end-panel hidden" id="gameEnd"></p>
+      </div>
+
+      <div class="game-view runner-wrap hidden" id="runnerView">
+        <div class="game-topbar">
+          <button class="game-icon-button" type="button" data-back-setup aria-label="Quay lại cài đặt">←</button>
+          <div class="game-top-title"><h2>🐎 Ngựa Phi Đón Tết</h2><span>Nhảy qua chướng ngại · Lập kỷ lục xuân</span></div>
+          <button class="game-icon-button" type="button" id="runnerPause" aria-label="Tạm dừng">Ⅱ</button>
+        </div>
+        <div class="runner-hud"><span>Điểm: <strong id="runnerScore">0</strong></span><span>Kỷ lục: <strong id="runnerBest">0</strong></span><span id="runnerStatus">Chạm/Space để nhảy</span></div>
+        <canvas id="runnerCanvas" width="780" height="320" aria-label="Đường chạy ngựa phi"></canvas>
+        <div class="runner-actions"><button class="config-button gold" id="runnerStart" type="button">Bắt đầu chạy</button><button class="config-button" id="runnerJump" type="button">⬆ Nhảy</button><button class="config-button" type="button" data-back-setup>Thoát trò chơi</button></div>
+      </div>
+
+      <div class="game-view word-wrap hidden" id="wordView">
+        <div class="game-topbar">
+          <button class="game-icon-button" type="button" data-back-setup aria-label="Quay lại cài đặt">←</button>
+          <div class="game-top-title"><h2>🧧 Nối Chữ</h2><span>Nối chữ cuối thành chữ đầu · Chơi trong 60 giây</span></div>
+          <button class="game-icon-button" type="button" data-back-setup aria-label="Thoát game">×</button>
+        </div>
+        <div class="word-score">⏱ <strong id="wordTimer">60</strong> giây · Điểm: <strong id="wordScore">0</strong> · Mạch nối: <strong id="wordChainScore">0</strong></div>
+        <div class="word-chain" id="wordChain" aria-live="polite"></div>
+        <p class="game-caption" id="wordPrompt">Từ của bạn phải bắt đầu bằng chữ cuối của từ trước. Ví dụ: “mùa xuân” → “xuân sang”.</p>
+        <div class="word-input-row"><input id="wordInput" maxlength="40" placeholder="Nhập cụm từ tiếp theo…" autocomplete="off"><button class="red-button" id="submitWord" type="button">Nối từ ↗</button></div>
+        <p class="game-caption" id="wordFeedback" aria-live="polite"></p>
+        <div class="runner-actions"><button class="config-button" id="restartWords" type="button">↻ Chơi lại 60 giây</button><button class="config-button" type="button" data-back-setup>Thoát trò chơi</button></div>
+      </div>
+    </section>
+  </div>
+  <footer class="page-footer">Chúc mừng năm mới Đinh Mùi 2027 · Mong một năm bình an, sung túc và nhiều niềm vui.</footer>
+  <button class="firework-button" type="button" id="fireworkButton" aria-label="Bắn pháo hoa chúc mừng" title="Bắn pháo hoa">🎆</button>
+  <canvas class="firework-canvas" id="fireworkCanvas" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const TIME_ZONE = 7;
+      const TET_TARGET = Date.UTC(2027, 1, 5, 17, 0, 0);
+      const COUNTDOWN_STORAGE_KEY = "saptet-countdown-target-v1";
+      const $ = (id) => document.getElementById(id);
+      const pad = (value) => String(value).padStart(2, "0");
+      function readCountdownTarget() {
+        try {
+          const stored = Number(localStorage.getItem(COUNTDOWN_STORAGE_KEY));
+          return Number.isFinite(stored) && stored > 0 ? stored : TET_TARGET;
+        } catch (error) {
+          console.warn("Không đọc được mốc đếm ngược đã lưu:", error);
+          return TET_TARGET;
+        }
+      }
+      let countdownTarget = readCountdownTarget();
+      const todayVN = () => {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit"
+        }).formatToParts(new Date());
+        const values = {};
+        parts.forEach((part) => { values[part.type] = Number(part.value); });
+        return { day: values.day, month: values.month, year: values.year };
+      };
+
+      function jdFromDate(day, month, year) {
+        const a = Math.floor((14 - month) / 12);
+        const y = year + 4800 - a;
+        const m = month + 12 * a - 3;
+        let jd = day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+        if (jd < 2299161) jd = day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+        return jd;
+      }
+      function jdToDate(jd) {
+        let a, b, c;
+        if (jd > 2299160) { a = jd + 32044; b = Math.floor((4 * a + 3) / 146097); c = a - Math.floor((b * 146097) / 4); }
+        else { b = 0; c = jd + 32082; }
+        const d = Math.floor((4 * c + 3) / 1461);
+        const e = c - Math.floor((1461 * d) / 4);
+        const m = Math.floor((5 * e + 2) / 153);
+        const day = e - Math.floor((153 * m + 2) / 5) + 1;
+        const month = m + 3 - 12 * Math.floor(m / 10);
+        const year = b * 100 + d - 4800 + Math.floor(m / 10);
+        return [day, month, year];
+      }
+      function newMoon(k) {
+        const T = k / 1236.85;
+        const T2 = T * T;
+        const T3 = T2 * T;
+        const dr = Math.PI / 180;
+        let jd = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+        jd += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+        const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+        const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+        const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+        let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * M * dr);
+        C1 -= 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(2 * Mpr * dr);
+        C1 -= 0.0004 * Math.sin(3 * Mpr * dr);
+        C1 += 0.0104 * Math.sin(2 * F * dr) - 0.0051 * Math.sin((M + Mpr) * dr);
+        C1 -= 0.0074 * Math.sin((M - Mpr) * dr) + 0.0004 * Math.sin((2 * F + M) * dr);
+        C1 -= 0.0004 * Math.sin((2 * F - M) * dr) - 0.0006 * Math.sin((2 * F + Mpr) * dr);
+        C1 += 0.0010 * Math.sin((2 * F - Mpr) * dr) + 0.0005 * Math.sin((2 * Mpr + M) * dr);
+        const deltaT = T < -11 ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
+          : -0.000278 + 0.000265 * T + 0.000262 * T2;
+        return jd + C1 - deltaT;
+      }
+      function getNewMoonDay(k) { return Math.floor(newMoon(k) + 0.5 + TIME_ZONE / 24); }
+      function sunLongitudeDegrees(jdn) {
+        const T = (jdn - 2451545.0) / 36525;
+        const T2 = T * T;
+        const dr = Math.PI / 180;
+        const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+        const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+        let delta = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+        delta += (0.019993 - 0.000101 * T) * Math.sin(2 * dr * M) + 0.000290 * Math.sin(3 * dr * M);
+        let longitude = (L0 + delta) * dr;
+        longitude -= Math.PI * 2 * Math.floor(longitude / (Math.PI * 2));
+        return longitude / Math.PI * 180;
+      }
+      function sunLongitude(jdn) { return Math.floor(sunLongitudeDegrees(jdn) / 30); }
+      function getSunLongitude(dayNumber) { return sunLongitude(dayNumber - 0.5 - TIME_ZONE / 24); }
+      function getLunarMonth11(year) {
+        const off = jdFromDate(31, 12, year) - 2415021;
+        const k = Math.floor(off / 29.530588853);
+        let month = getNewMoonDay(k);
+        if (getSunLongitude(month) >= 9) month = getNewMoonDay(k - 1);
+        return month;
+      }
+      function getLeapMonthOffset(a11) {
+        const k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+        let last = 0;
+        let i = 1;
+        let arc = getSunLongitude(getNewMoonDay(k + i));
+        do {
+          last = arc;
+          i++;
+          arc = getSunLongitude(getNewMoonDay(k + i));
+        } while (arc !== last && i < 14);
+        return i - 1;
+      }
+      function solarToLunar(day, month, year) {
+        const dayNumber = jdFromDate(day, month, year);
+        const k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
+        let monthStart = getNewMoonDay(k + 1);
+        if (monthStart > dayNumber) monthStart = getNewMoonDay(k);
+        let a11 = getLunarMonth11(year);
+        let b11 = a11;
+        let lunarYear;
+        if (a11 >= monthStart) { lunarYear = year; a11 = getLunarMonth11(year - 1); }
+        else { lunarYear = year + 1; b11 = getLunarMonth11(year + 1); }
+        const lunarDay = dayNumber - monthStart + 1;
+        const diff = Math.floor((monthStart - a11) / 29);
+        let lunarMonth = diff + 11;
+        let lunarLeap = 0;
+        if (b11 - a11 > 365) {
+          const leapMonthDiff = getLeapMonthOffset(a11);
+          if (diff >= leapMonthDiff) {
+            lunarMonth = diff + 10;
+            if (diff === leapMonthDiff) lunarLeap = 1;
+          }
+        }
+        if (lunarMonth > 12) lunarMonth -= 12;
+        if (lunarMonth >= 11 && diff < 4) lunarYear--;
+        return [lunarDay, lunarMonth, lunarYear, lunarLeap];
+      }
+      function canChi(lunarDay, lunarMonth, lunarYear, day, month, year) {
+        const can = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+        const chi = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+        const jd = jdFromDate(day, month, year);
+        const dayCanIndex = (jd + 9) % 10;
+        const dayChiIndex = (jd + 1) % 12;
+        const monthChiIndex = (lunarMonth + 1) % 12;
+        return {
+          day: can[dayCanIndex] + " " + chi[dayChiIndex],
+          year: can[(lunarYear + 6) % 10] + " " + chi[(lunarYear + 8) % 12],
+          month: can[(lunarYear * 12 + lunarMonth + 3) % 10] + " " + chi[monthChiIndex],
+          dayCanIndex: dayCanIndex,
+          chiIndex: dayChiIndex,
+          monthChiIndex: monthChiIndex
+        };
+      }
+
+      const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+      const GOOD_HOURS = [
+        [0, 1, 3, 6, 8, 9], [2, 3, 5, 8, 10, 11], [0, 1, 4, 5, 7, 10],
+        [0, 2, 3, 6, 7, 9], [2, 4, 5, 8, 9, 11], [1, 4, 6, 7, 10, 11]
+      ];
+      const HOUR_RANGES = ["23–01", "01–03", "03–05", "05–07", "07–09", "09–11", "11–13", "13–15", "15–17", "17–19", "19–21", "21–23"];
+      const SOLAR_TERMS = ["Xuân phân", "Thanh minh", "Cốc vũ", "Lập hạ", "Tiểu mãn", "Mang chủng", "Hạ chí", "Tiểu thử", "Đại thử", "Lập thu", "Xử thử", "Bạch lộ", "Thu phân", "Hàn lộ", "Sương giáng", "Lập đông", "Tiểu tuyết", "Đại tuyết", "Đông chí", "Tiểu hàn", "Đại hàn", "Lập xuân", "Vũ thủy", "Kinh trập"];
+      const DAY_STARS = ["Giác Mộc Giao", "Cang Kim Long", "Đê Thổ Lạc", "Phòng Nhật Thố", "Tâm Nguyệt Hồ", "Vĩ Hỏa Hổ", "Cơ Thủy Báo", "Đẩu Mộc Giải", "Ngưu Kim Ngưu", "Nữ Thổ Bức", "Hư Nhật Thử", "Nguy Nguyệt Yến", "Thất Hỏa Trư", "Bích Thủy Du", "Khuê Mộc Lang", "Lâu Kim Cẩu", "Vị Thổ Trĩ", "Mão Nhật Kê", "Tất Nguyệt Ô", "Chủy Hỏa Hầu", "Sâm Thủy Viên", "Tỉnh Mộc Hãn", "Quỷ Kim Dương", "Liễu Thổ Chương", "Tinh Nhật Mã", "Trương Nguyệt Lộc", "Dực Hỏa Xà", "Chẩn Thủy Dẫn"];
+      const TRUC_NAMES = ["Kiến", "Trừ", "Mãn", "Bình", "Định", "Chấp", "Phá", "Nguy", "Thành", "Thu", "Khai", "Bế"];
+      const TRUC_GUIDE = [
+        ["Lập kế hoạch, xuất hành", "Động thổ, an táng"],
+        ["Dọn dẹp, chữa bệnh", "Cưới hỏi, khởi công"],
+        ["Cầu tài, giao dịch", "Tranh chấp, kiện tụng"],
+        ["Sửa sang, dọn dẹp", "Việc lớn cần quyết đoán"],
+        ["Ký kết, giao dịch", "Di chuyển xa"],
+        ["Nhận chức, thu hoạch", "Khai trương lớn"],
+        ["Sửa chữa, phá dỡ", "Cưới hỏi, khai trương"],
+        ["Nghỉ ngơi, việc thường nhật", "Việc trọng đại"],
+        ["Cưới hỏi, khai trương", "Tranh chấp"],
+        ["Thu tiền, nhập kho", "Khởi công lớn"],
+        ["Khai trương, xuất hành", "An táng"],
+        ["Nghỉ ngơi, việc nhẹ", "Cưới hỏi, khởi tạo"]
+      ];
+      const HAPPY_DIRECTIONS = ["Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam", "Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam"];
+      const FORTUNE_DIRECTIONS = ["Đông Bắc", "Đông Bắc", "Chính Tây", "Chính Tây", "Chính Bắc", "Chính Bắc", "Chính Đông", "Chính Đông", "Chính Nam", "Chính Nam"];
+      const HOLIDAYS = {
+        "2027-01-01": "Tết Dương lịch", "2027-02-06": "Tết Nguyên Đán · Mùng 1",
+        "2027-04-16": "Giỗ Tổ Hùng Vương", "2027-04-30": "Ngày Giải phóng miền Nam",
+        "2027-05-01": "Quốc tế Lao động", "2027-09-02": "Quốc khánh"
+      };
+      function toKey(year, month, day) { return year + "-" + pad(month) + "-" + pad(day); }
+      function displayDate(day, month, year) { return pad(day) + "/" + pad(month) + "/" + year; }
+      function formatLunar(lunar) { return pad(lunar[0]) + "/" + pad(lunar[1]) + "/" + lunar[2] + (lunar[3] ? " (nhuận)" : ""); }
+      function targetInVietnam(timestamp) {
+        const date = new Date(timestamp + TIME_ZONE * 3600000);
+        return {
+          year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate(),
+          hour: date.getUTCHours(), minute: date.getUTCMinutes()
+        };
+      }
+      function renderCountdownTarget() {
+        const target = targetInVietnam(countdownTarget);
+        const isTetTarget = countdownTarget === TET_TARGET;
+        $("countdownHeading").textContent = isTetTarget ? "Đếm ngược Tết Nguyên Đán Đinh Mùi" : "Đếm ngược đến thời điểm bạn chọn";
+        $("countdown").setAttribute("aria-label", isTetTarget ? "Đếm ngược đến Tết 2027" : "Đếm ngược đến thời điểm bạn chọn");
+        $("targetLine").textContent = "📅 " + (isTetTarget ? "Tết Nguyên Đán: " : "Mốc đếm ngược: ") +
+          displayDate(target.day, target.month, target.year) + " · " + pad(target.hour) + ":" + pad(target.minute) + " (GMT+7)";
+        $("targetDate").value = target.year + "-" + pad(target.month) + "-" + pad(target.day);
+        $("targetTime").value = pad(target.hour) + ":" + pad(target.minute);
+      }
+      function updateCountdown() {
+        const now = Date.now();
+        const distance = Math.max(0, countdownTarget - now);
+        const seconds = Math.ceil(distance / 1000);
+        $("days").textContent = String(Math.floor(seconds / 86400));
+        $("hours").textContent = pad(Math.floor(seconds % 86400 / 3600));
+        $("minutes").textContent = pad(Math.floor(seconds % 3600 / 60));
+        $("seconds").textContent = pad(seconds % 60);
+        $("countdown").classList.toggle("countdown-finished", distance === 0);
+        const today = todayVN();
+        const lunar = solarToLunar(today.day, today.month, today.year);
+        const weekday = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", weekday: "long" }).format(new Date());
+        $("todayLine").textContent = "Hôm nay: " + weekday + ", " + displayDate(today.day, today.month, today.year) + " (Âm lịch: " + formatLunar(lunar) + ")";
+        const todayMidnight = Date.UTC(today.year, today.month - 1, today.day);
+        const target = targetInVietnam(countdownTarget);
+        const targetMidnight = Date.UTC(target.year, target.month - 1, target.day);
+        const daysLeft = Math.max(0, Math.round((targetMidnight - todayMidnight) / 86400000));
+        const isTetTarget = countdownTarget === TET_TARGET;
+        $("daysLine").textContent = distance === 0
+          ? (isTetTarget ? "Chúc mừng năm mới Đinh Mùi 2027!" : "Thời điểm bạn chọn đã đến!")
+          : daysLeft === 0
+            ? (isTetTarget ? "Hôm nay là Tết Nguyên Đán 2027!" : "Mốc đếm ngược là hôm nay!")
+            : "Hôm nay còn " + daysLeft + " ngày nữa đến " + (isTetTarget ? "Tết Nguyên Đán 2027" : "mốc bạn đã chọn");
+        $("lunarTodayPill").textContent = "Âm lịch hôm nay · " + formatLunar(lunar);
+        $("todayPill").textContent = "🌼 " + weekday + " · " + displayDate(today.day, today.month, today.year);
+      }
+      function getCountdownTargetFromForm() {
+        const dateValue = $("targetDate").value;
+        const timeValue = $("targetTime").value;
+        if (!dateValue || !timeValue) return null;
+        const dateParts = dateValue.split("-").map(Number);
+        const timeParts = timeValue.split(":").map(Number);
+        if (dateParts.length !== 3 || timeParts.length < 2 || dateParts.some((value) => !Number.isInteger(value)) ||
+            timeParts.slice(0, 2).some((value) => !Number.isInteger(value))) return null;
+        const [year, month, day] = dateParts;
+        const [hour, minute] = timeParts;
+        const validationDate = new Date(Date.UTC(year, month - 1, day));
+        if (validationDate.getUTCFullYear() !== year || validationDate.getUTCMonth() + 1 !== month ||
+            validationDate.getUTCDate() !== day || hour > 23 || minute > 59) return null;
+        return Date.UTC(year, month - 1, day, hour - TIME_ZONE, minute);
+      }
+      const countdownEditor = $("countdownEditor");
+      const countdownEditorTrigger = $("toggleCountdownEditor");
+      const countdownPopover = $("countdownPopover");
+      function setCountdownEditorOpen(isOpen, restoreFocus) {
+        countdownPopover.hidden = !isOpen;
+        countdownEditorTrigger.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) $("targetDate").focus({ preventScroll: true });
+        else if (restoreFocus) countdownEditorTrigger.focus();
+      }
+      countdownEditorTrigger.addEventListener("click", () => {
+        setCountdownEditorOpen(countdownPopover.hidden, false);
+      });
+      document.addEventListener("click", (event) => {
+        if (!countdownPopover.hidden && !countdownEditor.contains(event.target)) setCountdownEditorOpen(false, false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !countdownPopover.hidden) setCountdownEditorOpen(false, true);
+      });
+      $("countdownForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const nextTarget = getCountdownTargetFromForm();
+        if (!Number.isFinite(nextTarget)) {
+          $("targetStatus").textContent = "Ngày hoặc giờ chưa hợp lệ. Vui lòng kiểm tra lại.";
+          return;
+        }
+        if (nextTarget <= Date.now()) {
+          $("targetStatus").textContent = "Hãy chọn thời điểm trong tương lai nhé.";
+          return;
+        }
+        countdownTarget = nextTarget;
+        let saved = true;
+        try { localStorage.setItem(COUNTDOWN_STORAGE_KEY, String(countdownTarget)); }
+        catch (error) { saved = false; console.error("Không lưu được mốc đếm ngược:", error); }
+        renderCountdownTarget();
+        updateCountdown();
+        const target = targetInVietnam(countdownTarget);
+        $("targetStatus").textContent = "Đã cập nhật đến " + displayDate(target.day, target.month, target.year) +
+          " lúc " + pad(target.hour) + ":" + pad(target.minute) + " (GMT+7)." +
+          (saved ? "" : " Bộ đếm chưa được lưu trên trình duyệt.");
+      });
+      $("resetCountdown").addEventListener("click", () => {
+        countdownTarget = TET_TARGET;
+        let resetSaved = true;
+        try { localStorage.removeItem(COUNTDOWN_STORAGE_KEY); }
+        catch (error) { resetSaved = false; console.error("Không xóa được mốc đếm ngược đã lưu:", error); }
+        renderCountdownTarget();
+        updateCountdown();
+        $("targetStatus").textContent = resetSaved ? "Đã đặt lại về Tết 06/02/2027 lúc 00:00 (GMT+7)." :
+          "Đã đặt lại trong phiên này nhưng không xóa được mốc đã lưu.";
+      });
+      renderCountdownTarget();
+
+      const greetings = [
+        "Năm mới an khang, vạn điều như ý, gia đình sum vầy và hạnh phúc đong đầy!",
+        "Chúc bạn năm Đinh Mùi bình an, công việc hanh thông, tài lộc ghé thăm.",
+        "Xuân sang rạng rỡ, sức khỏe dồi dào, niềm vui gõ cửa mỗi ngày.",
+        "Chúc nhà nhà sung túc, người người vui khỏe, phúc lộc đầy sân.",
+        "Năm mới vạn sự cát tường, tình thân ấm áp, yêu thương ngập tràn.",
+        "Tết đến xuân về, chúc bạn gieo điều lành và gặt hái thật nhiều may mắn."
+      ];
+      $("newWish").addEventListener("click", () => {
+        const current = $("wishText").textContent;
+        const options = greetings.filter((wish) => wish !== current);
+        $("wishText").textContent = options[Math.floor(Math.random() * options.length)];
+      });
+
+      const currentVN = todayVN();
+      const calendarStart = currentVN.year < 2026 ? { year: 2026, month: 1, day: 1 }
+        : currentVN.year > 2028 ? { year: 2028, month: 12, day: 31 } : currentVN;
+      let calendarYear = calendarStart.year;
+      let calendarMonth = calendarStart.month;
+      let selectedDate = { year: calendarStart.year, month: calendarStart.month, day: calendarStart.day };
+      const yearSelect = $("calendarYear");
+      [2026, 2027, 2028].forEach((year) => {
+        const option = document.createElement("option"); option.value = String(year); option.textContent = String(year); yearSelect.appendChild(option);
+      });
+      if (!Array.from(yearSelect.options).some((option) => Number(option.value) === calendarYear)) calendarYear = 2027;
+      yearSelect.value = String(calendarYear);
+      function renderCalendar() {
+        $("monthTitle").textContent = new Intl.DateTimeFormat("vi-VN", { month: "long", year: "numeric", timeZone: "UTC" })
+          .format(new Date(Date.UTC(calendarYear, calendarMonth - 1, 1, 12)));
+        const grid = $("calendarGrid");
+        grid.innerHTML = "";
+        ["T2", "T3", "T4", "T5", "T6", "T7", "CN"].forEach((name) => {
+          const label = document.createElement("div"); label.className = "weekday"; label.textContent = name; grid.appendChild(label);
+        });
+        const firstWeekday = (new Date(Date.UTC(calendarYear, calendarMonth - 1, 1)).getUTCDay() + 6) % 7;
+        const daysInMonth = new Date(Date.UTC(calendarYear, calendarMonth, 0)).getUTCDate();
+        const slots = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+        for (let index = 0; index < slots; index++) {
+          const date = new Date(Date.UTC(calendarYear, calendarMonth - 1, index - firstWeekday + 1));
+          const day = date.getUTCDate(), month = date.getUTCMonth() + 1, year = date.getUTCFullYear();
+          const lunar = solarToLunar(day, month, year);
+          const key = toKey(year, month, day);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "calendar-day";
+          if (month !== calendarMonth) button.classList.add("outside");
+          if (year < 2026 || year > 2028) button.disabled = true;
+          if (year === currentVN.year && month === currentVN.month && day === currentVN.day) button.classList.add("today");
+          if (year === selectedDate.year && month === selectedDate.month && day === selectedDate.day) button.classList.add("selected");
+          if (HOLIDAYS[key] || lunar[0] === 1) button.classList.add("holiday");
+          button.setAttribute("aria-label", displayDate(day, month, year) + ", âm lịch " + formatLunar(lunar) + (HOLIDAYS[key] ? ", " + HOLIDAYS[key] : ""));
+          const solar = document.createElement("span"); solar.className = "solar"; solar.textContent = String(day);
+          const lunarText = document.createElement("span"); lunarText.className = "lunar"; lunarText.textContent = lunar[0] === 1 ? lunar[1] + "/" + (lunar[3] ? "N" : "") : String(lunar[0]);
+          button.append(solar, lunarText);
+          button.addEventListener("click", () => {
+            selectedDate = { year: year, month: month, day: day };
+            if (month !== calendarMonth || year !== calendarYear) { calendarMonth = month; calendarYear = year; yearSelect.value = String(year); }
+            renderCalendar();
+          });
+          grid.appendChild(button);
+        }
+        renderCalendarDetail();
+      }
+      function renderCalendarDetail() {
+        const date = selectedDate;
+        const lunar = solarToLunar(date.day, date.month, date.year);
+        const zodiac = canChi(lunar[0], lunar[1], lunar[2], date.day, date.month, date.year);
+        const goodHourIndexes = GOOD_HOURS[zodiac.chiIndex % 6];
+        const badHourIndexes = CHI.map((_, index) => index).filter((index) => !goodHourIndexes.includes(index));
+        const formatHours = (indexes) => indexes.map((index) => CHI[index] + " (" + HOUR_RANGES[index] + "h)").join(", ");
+        const key = toKey(date.year, date.month, date.day);
+        const holiday = HOLIDAYS[key];
+        const jd = jdFromDate(date.day, date.month, date.year);
+        const trucIndex = (zodiac.chiIndex - zodiac.monthChiIndex + 12) % 12;
+        const trucInfo = TRUC_GUIDE[trucIndex];
+        const termIndex = Math.floor(sunLongitudeDegrees(jd - 0.5 - TIME_ZONE / 24) / 15) % 24;
+        const elementNames = ["Mộc", "Mộc", "Hỏa", "Hỏa", "Thổ", "Thổ", "Kim", "Kim", "Thủy", "Thủy"];
+        const lunarMonthGroup = (lunar[1] - 1) % 6;
+        const hoangDaoStart = lunarMonthGroup * 2;
+        const hoangDaoIndexes = [0, 1, 5, 7, 9, 11].map((index) => (index + hoangDaoStart) % 12);
+        const isHoangDao = hoangDaoIndexes.includes(zodiac.chiIndex);
+        const oppositeChi = CHI[(zodiac.chiIndex + 6) % 12];
+        const star = DAY_STARS[(jd + 11) % DAY_STARS.length];
+        $("calendarDetail").innerHTML =
+          "<strong>" + displayDate(date.day, date.month, date.year) + (holiday ? " · " + holiday : "") + "</strong><br>" +
+          "Âm lịch: " + formatLunar(lunar) + " · " + zodiac.day + "<br>" +
+          "<span class=\"zodiac-hours\">Năm " + zodiac.year + " · Tháng " + zodiac.month + "</span>";
+        $("selectedDayCaption").textContent = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"][new Date(Date.UTC(date.year, date.month - 1, date.day)).getUTCDay()] + ", " + displayDate(date.day, date.month, date.year) + (holiday ? " · " + holiday : "");
+        $("dayBadge").textContent = isHoangDao ? "Hoàng Đạo" : "Hắc Đạo";
+        $("dayBadge").style.color = isHoangDao ? "#36764a" : "#a54a36";
+        $("dayBadge").style.background = isHoangDao ? "#e9f5e8" : "#fff0e8";
+        $("infoCanChi").textContent = "Ngày " + zodiac.day + ", tháng " + zodiac.month + ", năm " + zodiac.year;
+        $("infoSolar").textContent = "Tiết khí: " + SOLAR_TERMS[termIndex] + " · Ngũ hành thiên can: " + elementNames[zodiac.dayCanIndex];
+        $("infoTruc").textContent = "Trực " + TRUC_NAMES[trucIndex] + (trucIndex === 8 || trucIndex === 10 ? " (cát)" : "");
+        $("infoSao").textContent = star + (isHoangDao ? " (Hoàng Đạo)" : " (Hắc Đạo)");
+        $("infoGoodHours").textContent = formatHours(goodHourIndexes);
+        $("infoBadHours").textContent = formatHours(badHourIndexes);
+        $("infoDirection").textContent = "Hỷ Thần: " + HAPPY_DIRECTIONS[zodiac.dayCanIndex] + " · Tài Thần: " + FORTUNE_DIRECTIONS[zodiac.dayCanIndex];
+        $("infoConflict").textContent = "Tuổi " + oppositeChi + " xung với ngày " + zodiac.day;
+        $("infoGoodActivities").textContent = trucInfo[0] + ".";
+        $("infoAvoidActivities").textContent = trucInfo[1] + ".";
+      }
+      function selectCalendarMonth(year, month, day) {
+        calendarYear = year;
+        calendarMonth = month;
+        const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+        selectedDate = { year: year, month: month, day: Math.min(day, daysInMonth) };
+        yearSelect.value = String(year);
+        renderCalendar();
+      }
+      function moveCalendarMonth(offset) {
+        const firstMonth = 2026 * 12;
+        const lastMonth = 2028 * 12 + 11;
+        const target = Math.max(firstMonth, Math.min(lastMonth, calendarYear * 12 + calendarMonth - 1 + offset));
+        selectCalendarMonth(Math.floor(target / 12), target % 12 + 1, selectedDate.day);
+      }
+      $("previousMonth").addEventListener("click", () => moveCalendarMonth(-1));
+      $("nextMonth").addEventListener("click", () => moveCalendarMonth(1));
+      yearSelect.addEventListener("change", () => selectCalendarMonth(Number(yearSelect.value), calendarMonth, selectedDate.day));
+
+      const GAME_META = {
+        quan: { title: "Ô Ăn Quan", icon: "🪷", eyebrow: "Trò chơi dân gian", description: "Rải quân, chớp thời cơ ăn Quan. Chơi với máy, hai người cùng máy hoặc kết nối bạn qua mạng.", rules: "Chọn một ô dân của mình, rải từng quân theo một hướng. Khi gặp ô trống, ăn quân ở ô kế tiếp; lặp lại nếu còn thế ăn. Mỗi Quan được 10 điểm. Một hàng hết quân thì ván dừng và quân còn lại được tính cho chủ hàng." },
+        runner: { title: "Ngựa Phi Đón Tết", icon: "🐎", eyebrow: "Endless runner · Mùa xuân", description: "Giữ nhịp thật nhanh, nhảy qua chướng ngại và phá kỷ lục của chính mình.", rules: "Bấm Bắt đầu, dùng phím Space, chạm màn hình hoặc nút Nhảy để vượt chướng ngại vật. Va chạm sẽ kết thúc lượt; điểm được tính theo quãng đường." },
+        words: { title: "Nối Chữ", icon: "🧧", eyebrow: "Đầu óc · Tiếng Việt", description: "Nối tiếng cuối thành tiếng đầu, giữ mạch liên tưởng và ghi điểm trước khi hết giờ.", rules: "Cụm từ mới phải bắt đầu bằng tiếng cuối của cụm từ trước. Chỉ các cụm từ có trong từ điển mini Tết của trò chơi được chấp nhận. Mỗi lượt hợp lệ được 10 điểm." }
+      };
+      let selectedGame = "quan";
+      let selectedDifficulty = "easy";
+      let gameMode = "ai";
+      let quanState = null;
+      let selectedPit = null;
+      let undoSnapshot = null;
+      let quanStartedAt = 0;
+      let quanElapsed = 0;
+      let quanClockTimer = null;
+      let aiMoveTimer = null;
+      let gamePaused = false;
+      let gameSound = true;
+      let localOnlineSide = 0;
+      let peerConnection = null;
+      let peerChannel = null;
+      let onlineRole = null;
+      let runnerFrame = 0;
+      let runnerRunning = false;
+      let runnerPaused = false;
+      let runnerLastTime = 0;
+      let runnerDistance = 0;
+      let runnerJumpY = 0;
+      let runnerJumpVelocity = 0;
+      let runnerObstacles = [];
+      let runnerRecordSaved = false;
+      let wordsTimer = null;
+      let wordsSeconds = 60;
+      let wordsPoints = 0;
+      let longestWordChain = 0;
+      let wordHistory = [];
+
+      function readGameRecords() {
+        try {
+          const records = JSON.parse(localStorage.getItem("saptet-game-records-v1") || "{}");
+          return records && typeof records === "object" ? records : {};
+        } catch (error) {
+          console.warn("Không đọc được lịch sử trò chơi:", error);
+          return {};
+        }
+      }
+      function saveGameResult(gameId, score, summary) {
+        const records = readGameRecords();
+        const record = records[gameId] && typeof records[gameId] === "object" ? records[gameId] : { played: 0, best: 0, history: [] };
+        record.played = Number(record.played || 0) + 1;
+        record.best = Math.max(Number(record.best || 0), Number(score || 0));
+        record.history = Array.isArray(record.history) ? record.history : [];
+        record.history.unshift({ score: Number(score || 0), summary: summary, date: new Date().toISOString() });
+        record.history = record.history.slice(0, 8);
+        records[gameId] = record;
+        try { localStorage.setItem("saptet-game-records-v1", JSON.stringify(records)); }
+        catch (error) { console.error("Không lưu được lịch sử trò chơi:", error); showToast("Không lưu được kỷ lục vào bộ nhớ trình duyệt."); }
+        updateGameRecord();
+      }
+      function updateGameRecord() {
+        const record = readGameRecords()[selectedGame] || { played: 0, best: 0, history: [] };
+        $("bestRecord").textContent = "Kỷ lục: " + (record.best || 0);
+        $("playedRecord").textContent = "Số ván: " + (record.played || 0);
+        $("runnerBest").textContent = String((readGameRecords().runner || {}).best || 0);
+      }
+      function renderGameHistory() {
+        const record = readGameRecords()[selectedGame] || { history: [] };
+        const history = Array.isArray(record.history) ? record.history : [];
+        const list = $("historyList");
+        list.replaceChildren();
+        if (!history.length) {
+          const empty = document.createElement("p");
+          empty.textContent = "Chưa có ván nào. Chơi thử một ván nhé!";
+          list.appendChild(empty);
+          return;
+        }
+        history.forEach((entry) => {
+          if (!entry || typeof entry !== "object") return;
+          const date = new Date(entry.date);
+          const when = Number.isNaN(date.getTime()) ? "Thời gian không rõ" :
+            new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeStyle: "short" }).format(date);
+          const row = document.createElement("p");
+          const score = document.createElement("strong");
+          score.textContent = (Number(entry.score) || 0) + " điểm";
+          row.append(document.createTextNode(when + " · "), score, document.createTextNode(" · " + String(entry.summary || "")));
+          list.appendChild(row);
+        });
+      }
+      function showGameView(viewId) {
+        ["setupView", "onlineView", "quanView", "runnerView", "wordView"].forEach((id) => $(id).classList.toggle("hidden", id !== viewId));
+        $("gameOverlay").setAttribute("aria-labelledby", viewId === "setupView" ? "setupTitle" : viewId === "quanView" ? "gameModeLabel" : "setupTitle");
+      }
+      function openGameSetup(gameId) {
+        selectedGame = GAME_META[gameId] ? gameId : "quan";
+        const meta = GAME_META[selectedGame];
+        $("setupIcon").textContent = meta.icon;
+        $("setupTitle").textContent = meta.title;
+        $("setupEyebrow").textContent = meta.eyebrow;
+        $("setupDescription").textContent = meta.description;
+        $("setupRules").querySelector("summary").textContent = "Cách chơi " + meta.title;
+        $("setupRules").querySelector("ol").innerHTML = "<li>" + meta.rules + "</li><li>Điểm số và kỷ lục được lưu trên thiết bị của bạn.</li>";
+        $("difficultyRow").classList.toggle("hidden", selectedGame === "words");
+        $("configTitle").textContent = selectedGame === "words" ? "Thử thách 60 giây" : "Chọn mức độ";
+        $("friendGame").classList.toggle("hidden", selectedGame !== "quan");
+        $("onlineGame").classList.toggle("hidden", selectedGame !== "quan");
+        $("startGame").textContent = selectedGame === "words" ? "▷ Bắt đầu 60 giây" : selectedGame === "runner" ? "▷ Bắt đầu chạy" : "▷ Bắt đầu";
+        $("historyPanel").classList.add("hidden");
+        $("setupRules").open = false;
+        updateGameRecord();
+        renderGameHistory();
+        showGameView("setupView");
+        $("gameOverlay").classList.add("open");
+        $("gameOverlay").setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        $("closeGame").focus();
+      }
+      function stopGameTimers() {
+        window.clearInterval(quanClockTimer); quanClockTimer = null;
+        window.clearTimeout(aiMoveTimer); aiMoveTimer = null;
+        window.clearInterval(wordsTimer); wordsTimer = null;
+        runnerRunning = false; runnerPaused = false;
+        if (runnerFrame) { window.cancelAnimationFrame(runnerFrame); runnerFrame = 0; }
+      }
+      function closeGameOverlay() {
+        stopGameTimers();
+        if (peerConnection) { peerConnection.close(); peerConnection = null; peerChannel = null; }
+        $("gameOverlay").classList.remove("open");
+        $("gameOverlay").setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+      function backToGameSetup() {
+        stopGameTimers();
+        if (gameMode === "online" && peerConnection) { peerConnection.close(); peerConnection = null; peerChannel = null; }
+        showGameView("setupView");
+        updateGameRecord();
+      }
+      document.querySelectorAll("[data-open-game]").forEach((button) => button.addEventListener("click", () => openGameSetup(button.dataset.openGame)));
+      $("closeGame").addEventListener("click", closeGameOverlay);
+      $("gameOverlay").addEventListener("click", (event) => { if (event.target === $("gameOverlay")) closeGameOverlay(); });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && $("gameOverlay").classList.contains("open")) closeGameOverlay();
+        if (event.code === "Space" && !$("runnerView").classList.contains("hidden") && !event.target.matches("input,textarea,button")) { event.preventDefault(); runnerJump(); }
+      });
+      document.querySelectorAll("[data-back-setup]").forEach((button) => button.addEventListener("click", backToGameSetup));
+      document.querySelectorAll("[data-level]").forEach((button) => button.addEventListener("click", () => {
+        selectedDifficulty = button.dataset.level;
+        document.querySelectorAll("[data-level]").forEach((entry) => entry.classList.toggle("active", entry === button));
+      }));
+      $("showRules").addEventListener("click", () => { $("setupRules").open = true; $("setupRules").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      $("showHistory").addEventListener("click", () => {
+        renderGameHistory(); $("historyPanel").classList.toggle("hidden");
+      });
+      $("shareGame").addEventListener("click", async () => {
+        const url = new URL(window.location.href); url.hash = "games";
+        try {
+          if (navigator.share) await navigator.share({ title: "Trò chơi Tết · Sắp Tết 2027", text: "Cùng chơi trò chơi Tết nhé!", url: url.href });
+          else if (navigator.clipboard) { await navigator.clipboard.writeText(url.href); showToast("Đã sao chép liên kết trò chơi."); }
+          else { window.prompt("Sao chép liên kết trò chơi:", url.href); }
+        } catch (error) {
+          if (error.name !== "AbortError") { console.error("Không chia sẻ được trò chơi:", error); showToast("Không thể chia sẻ. Hãy sao chép địa chỉ trang."); }
+        }
+      });
+      $("startGame").addEventListener("click", () => startSelectedGame("ai"));
+      $("friendGame").addEventListener("click", () => startSelectedGame("friend"));
+      $("onlineGame").addEventListener("click", () => { showGameView("onlineView"); $("onlineStatus").textContent = "Tạo phòng mới hoặc dán mã mời để tham gia."; });
+      $("backToSetup").addEventListener("click", () => showGameView("setupView"));
+
+      const INITIAL_BOARD = [1, 5, 5, 5, 5, 5, 1, 5, 5, 5, 5, 5];
+      const playerSideIndexes = [[1, 2, 3, 4, 5], [7, 8, 9, 10, 11]];
+      function isSmallPit(index) { return index >= 1 && index <= 5 || index >= 7 && index <= 11; }
+      function sideForPit(index) { return index >= 7 && index <= 11 ? 1 : index >= 1 && index <= 5 ? 0 : -1; }
+      function newQuanState(mode) {
+        return {
+          board: INITIAL_BOARD.slice(), current: 0, mode: mode, difficulty: selectedDifficulty,
+          scores: [{ points: 0, dan: 0, quan: 0 }, { points: 0, dan: 0, quan: 0 }],
+          status: "playing", paused: false, turns: 0
+        };
+      }
+      function activeLocalSide() { return gameMode === "online" ? localOnlineSide : 0; }
+      function renderQuanBoard() {
+        if (!quanState) return;
+        document.querySelectorAll(".pit").forEach((button) => {
+          const index = Number(button.dataset.pit);
+          const count = quanState.board[index];
+          const isQuan = index === 0 || index === 6;
+          button.querySelector(".pit-count").textContent = String(count);
+          button.querySelector(".seeds").textContent = isQuan ? (count ? "🪷" : "") : "🫘".repeat(Math.min(count, 7));
+          button.classList.toggle("current-choice", selectedPit === index);
+          const canChoose = isSmallPit(index) && sideForPit(index) === quanState.current && !gamePaused &&
+            quanState.status === "playing" && !(gameMode === "ai" && quanState.current === 1) &&
+            !(gameMode === "online" && quanState.current !== localOnlineSide);
+          button.disabled = !canChoose;
+          button.setAttribute("aria-pressed", String(selectedPit === index));
+          button.setAttribute("aria-label", (isQuan ? "Ô Quan " : "Ô dân ") + (isQuan ? (index === 0 ? "trái" : "phải") : index) + ", có " + count + " quân");
+        });
+        const localSide = activeLocalSide();
+        const topLabel = gameMode === "ai" ? "Máy" : gameMode === "friend" ? "Người chơi 2" : localSide === 1 ? "Bạn" : "Bạn chơi";
+        const bottomLabel = gameMode === "ai" ? "Bạn" : gameMode === "friend" ? "Người chơi 1" : localSide === 0 ? "Bạn" : "Bạn chơi";
+        $("topPlayerName").textContent = topLabel;
+        $("bottomPlayerName").textContent = bottomLabel;
+        $("topScore").textContent = String(quanState.scores[1].points);
+        $("bottomScore").textContent = String(quanState.scores[0].points);
+        $("topDân").textContent = String(quanState.scores[1].dan);
+        $("bottomDân").textContent = String(quanState.scores[0].dan);
+        $("topQuan").textContent = String(quanState.scores[1].quan);
+        $("bottomQuan").textContent = String(quanState.scores[0].quan);
+        $("scoreTop").classList.toggle("current", quanState.current === 1 && !gamePaused);
+        $("scoreBottom").classList.toggle("current", quanState.current === 0 && !gamePaused);
+        $("turnLabel").textContent = gamePaused ? "Đang tạm dừng" : quanState.status !== "playing" ? "Kết thúc" : quanState.current === localSide ? "Lượt của bạn" : gameMode === "ai" ? "Lượt của máy" : "Đến lượt bạn chơi";
+        $("moveDirections").classList.toggle("hidden", selectedPit === null || gamePaused || quanState.status !== "playing");
+        $("pauseGame").textContent = gamePaused ? "▶" : "Ⅱ";
+        if (quanState.status !== "playing") $("gameEnd").classList.remove("hidden");
+        else $("gameEnd").classList.add("hidden");
+      }
+      document.querySelectorAll(".pit").forEach((button) => button.addEventListener("click", () => {
+        if (!quanState || quanState.status !== "playing") return;
+        const index = Number(button.dataset.pit);
+        selectedPit = selectedPit === index ? null : index;
+        $("boardMessage").textContent = selectedPit === null ? "Bạn chọn một ô rồi chọn hướng rải quân." : "Đã chọn ô " + index + ". Chọn hướng rải quân.";
+        renderQuanBoard();
+      }));
+      function snapshotQuan() {
+        return quanState ? JSON.parse(JSON.stringify({ state: quanState, elapsed: quanElapsed })) : null;
+      }
+      function countOwner(index) { return index === 0 || index >= 1 && index <= 5 ? 0 : 1; }
+      function simulateMove(board, index, direction) {
+        const nextBoard = board.slice();
+        let remaining = nextBoard[index];
+        nextBoard[index] = 0;
+        let position = index;
+        while (remaining > 0) {
+          position = (position + direction + 12) % 12;
+          nextBoard[position]++; remaining--;
+        }
+        let captured = 0;
+        while (true) {
+          const empty = (position + direction + 12) % 12;
+          if (nextBoard[empty] !== 0) break;
+          const target = (empty + direction + 12) % 12;
+          if (nextBoard[target] === 0) break;
+          captured += nextBoard[target] * (target === 0 || target === 6 ? 10 : 1);
+          nextBoard[target] = 0;
+          position = target;
+        }
+        return { board: nextBoard, captured: captured, last: position };
+      }
+      function chooseAIMove() {
+        const choices = playerSideIndexes[1].filter((index) => quanState.board[index] > 0);
+        if (!choices.length) return null;
+        const candidates = choices.flatMap((index) => [-1, 1].map((direction) => {
+          const result = simulateMove(quanState.board, index, direction);
+          return { index: index, direction: direction, score: result.captured + (result.last >= 7 && result.last <= 11 ? 1.5 : 0) };
+        }));
+        if (selectedDifficulty === "easy") return candidates[Math.floor(Math.random() * candidates.length)];
+        candidates.sort((a, b) => b.score - a.score);
+        if (selectedDifficulty === "normal") return candidates[Math.floor(Math.random() * Math.min(3, candidates.length))];
+        return candidates[0];
+      }
+      function playAIMove() {
+        if (!quanState || quanState.status !== "playing" || quanState.current !== 1 || gameMode !== "ai" || gamePaused) return;
+        const move = chooseAIMove();
+        if (!move) { finishQuan("Máy hết nước đi."); return; }
+        $("boardMessage").textContent = "Máy đang rải quân…";
+        aiMoveTimer = window.setTimeout(() => applyQuanMove(move.index, move.direction, true), 650);
+      }
+      function applyQuanMove(index, direction, remoteMove) {
+        if (!quanState || quanState.status !== "playing" || gamePaused || !isSmallPit(index) || quanState.board[index] <= 0) return;
+        const player = sideForPit(index);
+        if (player !== quanState.current) return;
+        if (gameMode === "ai" && player !== 0 && !remoteMove) return;
+        if (gameMode === "online" && !remoteMove && player !== localOnlineSide) return;
+        if (!remoteMove) undoSnapshot = snapshotQuan();
+        const board = quanState.board;
+        let remaining = board[index];
+        board[index] = 0;
+        let position = index;
+        while (remaining > 0) {
+          position = (position + direction + 12) % 12;
+          board[position]++; remaining--;
+        }
+        let captureText = "";
+        let captured = 0;
+        while (true) {
+          const empty = (position + direction + 12) % 12;
+          if (board[empty] !== 0) break;
+          const target = (empty + direction + 12) % 12;
+          if (board[target] === 0) break;
+          const quantity = board[target];
+          board[target] = 0;
+          const account = quanState.scores[player];
+          if (target === 0 || target === 6) { account.quan += quantity; account.points += quantity * 10; captureText += " Ăn Quan +" + quantity * 10 + " điểm."; }
+          else { account.dan += quantity; account.points += quantity; captured += quantity; }
+          position = target;
+        }
+        quanState.turns++;
+        const emptySide = playerSideIndexes.some((pits) => pits.every((pit) => board[pit] === 0));
+        if (emptySide) {
+          finishQuan("Một bên đã hết quân.");
+        } else {
+          quanState.current = 1 - player;
+          $("boardMessage").textContent = (captured ? "Ăn được " + captured + " quân dân." : "Đã rải xong lượt.") + captureText;
+        }
+        selectedPit = null;
+        renderQuanBoard();
+        if (gameMode === "online" && !remoteMove && peerChannel && peerChannel.readyState === "open") {
+          peerChannel.send(JSON.stringify({ type: "move", index: index, direction: direction }));
+        }
+        if (gameSound && !remoteMove) playGameTone(captureText ? 740 : 480);
+        if (quanState.status === "playing" && gameMode === "ai" && quanState.current === 1) playAIMove();
+      }
+      function finishQuan(reason) {
+        if (!quanState || quanState.status !== "playing") return;
+        playerSideIndexes[0].forEach((index) => { quanState.scores[0].dan += quanState.board[index]; quanState.scores[0].points += quanState.board[index]; quanState.board[index] = 0; });
+        playerSideIndexes[1].forEach((index) => { quanState.scores[1].dan += quanState.board[index]; quanState.scores[1].points += quanState.board[index]; quanState.board[index] = 0; });
+        [0, 6].forEach((index) => {
+          const owner = countOwner(index); const quantity = quanState.board[index];
+          quanState.scores[owner].quan += quantity; quanState.scores[owner].points += quantity * 10; quanState.board[index] = 0;
+        });
+        quanState.status = "finished";
+        const first = quanState.scores[0].points, second = quanState.scores[1].points;
+        const localPoints = gameMode === "online" && localOnlineSide === 1 ? second : first;
+        const result = first === second ? "Ván đấu hòa " + first + "–" + second + " điểm!" :
+          first > second ? (gameMode === "ai" ? "Bạn thắng!" : gameMode === "friend" ? "Người chơi 1 thắng!" : localOnlineSide === 0 ? "Bạn thắng!" : "Bạn chơi thắng!") + " " + first + "–" + second :
+          (gameMode === "ai" ? "Máy thắng ván này." : gameMode === "friend" ? "Người chơi 2 thắng!" : localOnlineSide === 1 ? "Bạn thắng!" : "Bạn chơi thắng!") + " " + second + "–" + first;
+        $("gameEnd").textContent = result;
+        $("boardMessage").textContent = reason + " Tính điểm mỗi Quan là 10.";
+        saveGameResult("quan", localPoints, result);
+        renderQuanBoard();
+      }
+      function beginQuan(mode) {
+        stopGameTimers();
+        gameMode = mode;
+        gamePaused = false; selectedPit = null; undoSnapshot = null; quanElapsed = 0; quanStartedAt = Date.now();
+        quanState = newQuanState(mode);
+        $("gameEnd").textContent = ""; $("gameEnd").classList.add("hidden");
+        $("gameModeLabel").textContent = mode === "ai" ? "Đấu với máy · " + selectedDifficulty : mode === "friend" ? "Hai người · Chơi luân phiên" : "Online · " + (onlineRole === "host" ? "Bạn đi trước" : "Chờ lượt bạn");
+        $("boardMessage").textContent = "Bạn chọn một ô rồi chọn hướng rải quân.";
+        showGameView("quanView"); renderQuanBoard();
+        quanClockTimer = window.setInterval(() => {
+          if (!gamePaused && quanState && quanState.status === "playing") {
+            quanElapsed = Math.floor((Date.now() - quanStartedAt) / 1000);
+            $("gameClock").textContent = pad(Math.floor(quanElapsed / 60)) + ":" + pad(quanElapsed % 60);
+          }
+        }, 500);
+      }
+      function startSelectedGame(mode) {
+        if (selectedGame === "quan") beginQuan(mode);
+        else if (selectedGame === "runner") startRunner();
+        else startWordGame();
+      }
+      document.querySelectorAll("[data-direction]").forEach((button) => button.addEventListener("click", () => {
+        if (selectedPit !== null) applyQuanMove(selectedPit, Number(button.dataset.direction), false);
+      }));
+      $("pauseGame").addEventListener("click", () => {
+        if (!quanState || quanState.status !== "playing") return;
+        gamePaused = !gamePaused; $("boardMessage").textContent = gamePaused ? "Ván đấu đang tạm dừng." : "Tiếp tục ván đấu.";
+        renderQuanBoard();
+      });
+      $("undoMove").addEventListener("click", () => {
+        if (!undoSnapshot || !quanState || gameMode === "online") { showToast("Chưa có nước đi nào để hoàn tác."); return; }
+        quanState = undoSnapshot.state; quanElapsed = undoSnapshot.elapsed; undoSnapshot = null; selectedPit = null;
+        $("gameEnd").classList.add("hidden"); $("boardMessage").textContent = "Đã hoàn tác nước đi cuối.";
+        renderQuanBoard();
+      });
+      $("hintMove").addEventListener("click", () => {
+        if (!quanState || quanState.status !== "playing") return;
+        const side = gameMode === "friend" ? quanState.current : activeLocalSide();
+        const options = playerSideIndexes[side].filter((index) => quanState.board[index] > 0);
+        if (!options.length) { showToast("Không còn ô quân hợp lệ."); return; }
+        const pit = options.reduce((best, index) => quanState.board[index] > quanState.board[best] ? index : best, options[0]);
+        selectedPit = pit; $("boardMessage").textContent = "Gợi ý: thử ô " + pit + " và cân nhắc cả hai hướng.";
+        renderQuanBoard();
+      });
+      $("restartGame").addEventListener("click", () => beginQuan(gameMode));
+      $("rulesGame").addEventListener("click", () => showToast(GAME_META.quan.rules));
+      $("soundGame").addEventListener("click", () => {
+        gameSound = !gameSound; $("soundGame").textContent = "♫ Âm thanh: " + (gameSound ? "bật" : "tắt");
+      });
+      function playGameTone(frequency) {
+        const AudioClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioClass) return;
+        try {
+          const audio = new AudioClass();
+          const oscillator = audio.createOscillator(), gain = audio.createGain();
+          oscillator.frequency.value = frequency; oscillator.type = "sine"; gain.gain.value = .045;
+          oscillator.connect(gain); gain.connect(audio.destination); oscillator.start(); oscillator.stop(audio.currentTime + .075);
+          window.setTimeout(() => audio.close(), 180);
+        } catch (error) { console.warn("Không phát được âm thanh trò chơi:", error); }
+      }
+
+      async function waitForIceGathering(connection) {
+        if (connection.iceGatheringState === "complete") return;
+        await new Promise((resolve, reject) => {
+          const timer = window.setTimeout(() => { connection.removeEventListener("icegatheringstatechange", check); reject(new Error("Hết thời gian thu thập thông tin kết nối. Hãy thử lại.")); }, 15000);
+          function check() {
+            if (connection.iceGatheringState === "complete") { window.clearTimeout(timer); connection.removeEventListener("icegatheringstatechange", check); resolve(); }
+          }
+          connection.addEventListener("icegatheringstatechange", check);
+        });
+      }
+      function setupPeerConnection(connection) {
+        connection.onconnectionstatechange = () => {
+          if (connection.connectionState === "failed" || connection.connectionState === "disconnected") $("onlineStatus").textContent = "Kết nối bị gián đoạn. Thử tạo phòng mới hoặc kiểm tra mạng.";
+        };
+      }
+      function attachPeerChannel(channel) {
+        peerChannel = channel;
+        channel.onopen = () => {
+          $("onlineStatus").textContent = "Đã kết nối! Bàn cờ đang khởi tạo…";
+          beginQuan("online");
+        };
+        channel.onclose = () => { $("onlineStatus").textContent = "Đối thủ đã ngắt kết nối."; };
+        channel.onerror = () => { $("onlineStatus").textContent = "Kênh dữ liệu gặp lỗi."; };
+        channel.onmessage = (event) => {
+          let message;
+          try { message = JSON.parse(event.data); }
+          catch (error) { console.error("Tin nhắn game không hợp lệ:", error); return; }
+          if (message.type === "move" && Number.isInteger(message.index) && [-1, 1].includes(message.direction)) applyQuanMove(message.index, message.direction, true);
+          if (message.type === "restart") beginQuan("online");
+        };
+      }
+      async function createOnlineRoom() {
+        if (!window.RTCPeerConnection) { showToast("Trình duyệt này chưa hỗ trợ WebRTC."); return; }
+        $("onlineStatus").textContent = "Đang tạo Offer…";
+        try {
+          if (peerConnection) peerConnection.close();
+          onlineRole = "host"; localOnlineSide = 0;
+          peerConnection = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+          setupPeerConnection(peerConnection);
+          attachPeerChannel(peerConnection.createDataChannel("sap-tet-o-an-quan"));
+          const offer = await peerConnection.createOffer();
+          await peerConnection.setLocalDescription(offer);
+          await waitForIceGathering(peerConnection);
+          $("roomOffer").value = JSON.stringify(peerConnection.localDescription);
+          $("onlineStatus").textContent = "Đã tạo phòng. Sao chép Offer gửi cho bạn chơi.";
+        } catch (error) { $("onlineStatus").textContent = "Không tạo được phòng: " + error.message; console.error("WebRTC offer error:", error); }
+      }
+      async function joinOnlineRoom() {
+        if (!window.RTCPeerConnection) { showToast("Trình duyệt này chưa hỗ trợ WebRTC."); return; }
+        $("onlineStatus").textContent = "Đang kết nối vào phòng…";
+        try {
+          const offer = JSON.parse($("roomOffer").value);
+          if (!offer || offer.type !== "offer" || !offer.sdp) throw new Error("Offer không đúng định dạng.");
+          if (peerConnection) peerConnection.close();
+          onlineRole = "guest"; localOnlineSide = 1;
+          peerConnection = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+          setupPeerConnection(peerConnection);
+          peerConnection.ondatachannel = (event) => attachPeerChannel(event.channel);
+          await peerConnection.setRemoteDescription(offer);
+          const answer = await peerConnection.createAnswer();
+          await peerConnection.setLocalDescription(answer);
+          await waitForIceGathering(peerConnection);
+          $("roomAnswer").value = JSON.stringify(peerConnection.localDescription);
+          $("onlineStatus").textContent = "Đã tạo Answer. Gửi Answer lại cho chủ phòng.";
+        } catch (error) { $("onlineStatus").textContent = "Không tham gia được: " + error.message; console.error("WebRTC answer error:", error); }
+      }
+      async function acceptOnlineAnswer() {
+        try {
+          const answer = JSON.parse($("roomAnswer").value);
+          if (!answer || answer.type !== "answer" || !answer.sdp) throw new Error("Answer không đúng định dạng.");
+          if (!peerConnection || onlineRole !== "host") throw new Error("Hãy tạo Offer trước khi nhập Answer.");
+          await peerConnection.setRemoteDescription(answer);
+          $("onlineStatus").textContent = "Đã gửi Answer. Đang chờ bạn chơi kết nối…";
+        } catch (error) { $("onlineStatus").textContent = "Không kết nối được: " + error.message; console.error("WebRTC answer setup error:", error); }
+      }
+      async function copyRoomText(textareaId) {
+        const field = $(textareaId);
+        if (!field.value.trim()) { showToast("Chưa có mã để sao chép."); return; }
+        try { await navigator.clipboard.writeText(field.value); showToast("Đã sao chép mã kết nối."); }
+        catch (error) { field.focus(); field.select(); showToast("Đã chọn mã. Nhấn Ctrl+C để sao chép."); }
+      }
+      $("createRoom").addEventListener("click", createOnlineRoom);
+      $("joinRoom").addEventListener("click", joinOnlineRoom);
+      $("acceptAnswer").addEventListener("click", acceptOnlineAnswer);
+      $("copyOffer").addEventListener("click", () => copyRoomText("roomOffer"));
+      $("copyAnswer").addEventListener("click", () => copyRoomText("roomAnswer"));
+
+      const runnerCanvas = $("runnerCanvas");
+      const runnerContext = runnerCanvas.getContext("2d");
+      function paintRunner() {
+        const ctx = runnerContext, width = runnerCanvas.width, height = runnerCanvas.height;
+        const ground = 250;
+        const sky = ctx.createLinearGradient(0, 0, 0, ground);
+        sky.addColorStop(0, "#f5bd78"); sky.addColorStop(1, "#ffe8ac");
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = "rgba(255,244,197,.8)"; ctx.beginPath(); ctx.arc(620, 73, 38, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#db9861"; ctx.beginPath(); ctx.moveTo(0, 222); ctx.quadraticCurveTo(150,145,280,218); ctx.quadraticCurveTo(450,130,620,220); ctx.lineTo(780,220); ctx.lineTo(780,260); ctx.lineTo(0,260); ctx.fill();
+        ctx.fillStyle = "#647b47"; ctx.fillRect(0, ground, width, height - ground);
+        ctx.fillStyle = "#f3d37e"; ctx.fillRect(0, ground, width, 5);
+        ctx.strokeStyle = "rgba(255,231,169,.65)"; ctx.lineWidth = 3; ctx.setLineDash([17, 18]); ctx.beginPath(); ctx.moveTo(0, 293); ctx.lineTo(width, 293); ctx.stroke(); ctx.setLineDash([]);
+        ctx.font = "30px 'Segoe UI Emoji',sans-serif"; ctx.fillText("🏮", 60, 211); ctx.fillText("🌼", 210, 210); ctx.fillText("🏮", 690, 211);
+        ctx.font = "58px 'Segoe UI Emoji',sans-serif"; ctx.fillText("🐎", 88, ground - runnerJumpY);
+        runnerObstacles.forEach((obstacle) => { ctx.font = "38px 'Segoe UI Emoji',sans-serif"; ctx.fillText(obstacle.icon, obstacle.x, ground + 1); });
+        if (!runnerRunning) {
+          ctx.fillStyle = "rgba(70,23,30,.63)"; roundedRect(ctx, 210, 99, 360, 62, 16); ctx.fill();
+          ctx.fillStyle = "#fff1ce"; ctx.textAlign = "center"; ctx.font = "700 18px 'Be Vietnam Pro',sans-serif";
+          ctx.fillText(runnerDistance > 0 ? "Vấp chướng ngại rồi! Chơi lại nhé." : "Sẵn sàng phi nước đại?", 390, 137); ctx.textAlign = "start";
+        }
+      }
+      function runnerJump() {
+        if (!runnerRunning || runnerPaused || runnerJumpY > 2) return;
+        runnerJumpVelocity = 13;
+        playGameTone(640);
+      }
+      function finishRunner() {
+        if (!runnerRunning) return;
+        runnerRunning = false;
+        const score = Math.floor(runnerDistance);
+        $("runnerStatus").textContent = "Kết thúc · " + score + " điểm";
+        $("runnerStart").textContent = "Chơi lại";
+        if (!runnerRecordSaved) { runnerRecordSaved = true; saveGameResult("runner", score, "Quãng đường " + score); }
+        paintRunner();
+      }
+      function runnerLoop(time) {
+        if (!runnerRunning) { runnerFrame = 0; return; }
+        runnerFrame = window.requestAnimationFrame(runnerLoop);
+        if (runnerPaused) { paintRunner(); return; }
+        if (!runnerLastTime) runnerLastTime = time;
+        const delta = Math.min(2.2, (time - runnerLastTime) / 16.67);
+        runnerLastTime = time;
+        const speed = (selectedDifficulty === "hard" ? 6.4 : selectedDifficulty === "normal" ? 5.4 : 4.5) * delta;
+        runnerDistance += speed * .065;
+        $("runnerScore").textContent = String(Math.floor(runnerDistance));
+        runnerJumpY += runnerJumpVelocity * delta;
+        runnerJumpVelocity -= .68 * delta;
+        if (runnerJumpY <= 0) { runnerJumpY = 0; runnerJumpVelocity = 0; }
+        if (!runnerObstacles.length || runnerObstacles[runnerObstacles.length - 1].x < 490) {
+          runnerObstacles.push({ x: 800, icon: Math.random() > .5 ? "🧧" : "🪨", height: 35 });
+        }
+        runnerObstacles.forEach((obstacle) => { obstacle.x -= speed; });
+        runnerObstacles = runnerObstacles.filter((obstacle) => obstacle.x > -55);
+        const hit = runnerObstacles.some((obstacle) => obstacle.x < 145 && obstacle.x > 86 && runnerJumpY < 48);
+        if (hit) { finishRunner(); return; }
+        paintRunner();
+      }
+      function startRunner() {
+        stopGameTimers();
+        showGameView("runnerView");
+        runnerRunning = true; runnerPaused = false; runnerLastTime = 0; runnerDistance = 0; runnerJumpY = 0; runnerJumpVelocity = 0; runnerObstacles = []; runnerRecordSaved = false;
+        $("runnerScore").textContent = "0"; $("runnerStatus").textContent = "Chạm/Space để nhảy"; $("runnerStart").textContent = "Chơi lại";
+        updateGameRecord(); paintRunner(); runnerFrame = window.requestAnimationFrame(runnerLoop);
+      }
+      $("runnerCanvas").addEventListener("pointerdown", runnerJump);
+      $("runnerJump").addEventListener("click", runnerJump);
+      $("runnerStart").addEventListener("click", startRunner);
+      $("runnerPause").addEventListener("click", () => {
+        runnerPaused = !runnerPaused; $("runnerPause").textContent = runnerPaused ? "▶" : "Ⅱ";
+        $("runnerStatus").textContent = runnerPaused ? "Đang tạm dừng" : "Chạm/Space để nhảy";
+      });
+
+      const WORD_LINKS = {
+        "mùa xuân": ["xuân sang", "xuân về", "xuân mới"],
+        "xuân sang": ["sang năm", "sang xuân"], "xuân về": ["về quê", "về nhà"],
+        "xuân mới": ["mới mẻ"], "sang năm": ["năm mới", "năm sung túc"],
+        "sang xuân": ["xuân vui", "xuân sang"], "về quê": ["quê hương"], "về nhà": ["nhà mới", "nhà cửa"],
+        "mới mẻ": ["mẻ bánh"], "năm mới": ["mới mẻ"], "năm sung túc": ["túc trực"],
+        "xuân vui": ["vui vẻ"], "quê hương": ["hương sắc"], "nhà mới": ["mới mẻ"],
+        "nhà cửa": ["cửa nhà"], "mẻ bánh": ["bánh chưng", "bánh tét"],
+        "vui vẻ": ["vẻ vang"], "hương sắc": ["sắc xuân"], "cửa nhà": ["nhà nhà"],
+        "bánh chưng": ["chưng bày", "chưng cất"], "bánh tét": ["tét đầu năm"],
+        "sắc xuân": ["xuân sang"], "nhà nhà": ["nhà vui"], "chưng bày": ["bày biện"],
+        "chưng cất": ["cất lời"], "tét đầu năm": ["năm mới"], "vẻ vang": ["vang xa"],
+        "bày biện": ["biện lễ"], "cất lời": ["lời chúc"], "nhà vui": ["vui vẻ"],
+        "vang xa": ["xa gần"], "biện lễ": ["lễ Tết"], "lời chúc": ["chúc Tết"],
+        "xa gần": ["gần gũi"], "lễ Tết": ["Tết vui"], "chúc Tết": ["Tết đoàn viên"],
+        "gần gũi": ["gũi thân"], "Tết vui": ["vui xuân"], "Tết đoàn viên": ["viên mãn"],
+        "viên mãn": ["mãn nguyện"], "vui xuân": ["xuân mới"]
+      };
+      function normalizeWord(text) { return text.trim().toLocaleLowerCase("vi-VN").normalize("NFC").replace(/\s+/g, " "); }
+      function renderWordChain() {
+        const container = $("wordChain"); container.innerHTML = "";
+        wordHistory.forEach((entry) => {
+          const chip = document.createElement("span"); chip.className = "word-chip" + (entry.ai ? " ai" : ""); chip.textContent = (entry.ai ? "🤖 " : "🧧 ") + entry.text; container.appendChild(chip);
+        });
+        container.scrollTop = container.scrollHeight;
+        $("wordScore").textContent = String(wordsPoints);
+        $("wordChainScore").textContent = String(longestWordChain);
+        $("wordTimer").textContent = String(wordsSeconds);
+      }
+      function endWordGame() {
+        window.clearInterval(wordsTimer); wordsTimer = null;
+        $("wordFeedback").textContent = "Hết giờ! Bạn ghi được " + wordsPoints + " điểm trong " + longestWordChain + " mắt xích.";
+        $("submitWord").disabled = true;
+        saveGameResult("words", wordsPoints, longestWordChain + " mắt xích");
+      }
+      function startWordGame() {
+        stopGameTimers();
+        showGameView("wordView");
+        wordsSeconds = 60; wordsPoints = 0; longestWordChain = 0; wordHistory = [{ text: "mùa xuân", ai: true }];
+        $("submitWord").disabled = false; $("wordInput").value = ""; $("wordFeedback").textContent = "Bắt đầu bằng tiếng “xuân”. Nối được càng dài, điểm càng cao!";
+        renderWordChain(); $("wordInput").focus();
+        wordsTimer = window.setInterval(() => {
+          wordsSeconds--; renderWordChain();
+          if (wordsSeconds <= 0) endWordGame();
+        }, 1000);
+      }
+      function submitWord() {
+        if (!wordsTimer || wordsSeconds <= 0) return;
+        const input = normalizeWord($("wordInput").value);
+        if (!input) { $("wordFeedback").textContent = "Nhập một cụm từ trước nhé."; return; }
+        const previous = normalizeWord(wordHistory[wordHistory.length - 1].text);
+        const valid = (WORD_LINKS[previous] || []).map(normalizeWord).filter((word) => !wordHistory.some((entry) => normalizeWord(entry.text) === word));
+        if (!valid.includes(input)) {
+          $("wordFeedback").textContent = valid.length ? "Chưa nối được. Gợi ý: " + valid.slice(0, 3).join(" · ") : "Mạch này đã khép lại, hãy chọn một nhánh khác ở lượt tiếp theo!";
+          return;
+        }
+        wordHistory.push({ text: input, ai: false }); wordsPoints += 10;
+        let nextOptions = (WORD_LINKS[input] || []).map(normalizeWord).filter((word) => !wordHistory.some((entry) => normalizeWord(entry.text) === word));
+        if (nextOptions.length) {
+          const next = nextOptions[Math.floor(Math.random() * nextOptions.length)];
+          const canonical = Object.keys(WORD_LINKS).find((key) => normalizeWord(key) === next) || next;
+          wordHistory.push({ text: canonical, ai: true });
+          longestWordChain = Math.max(longestWordChain, wordHistory.filter((entry) => !entry.ai).length);
+          $("wordFeedback").textContent = "Máy nối “" + canonical + "”. Đến lượt bạn!";
+        } else {
+          $("wordFeedback").textContent = "Bạn đã chặn được mạch nối! Nhấn chơi lại để thử nhánh mới.";
+          longestWordChain = Math.max(longestWordChain, wordHistory.filter((entry) => !entry.ai).length);
+        }
+        $("wordInput").value = ""; renderWordChain(); $("wordInput").focus();
+      }
+      $("submitWord").addEventListener("click", submitWord);
+      $("wordInput").addEventListener("keydown", (event) => { if (event.key === "Enter") submitWord(); });
+      $("restartWords").addEventListener("click", startWordGame);
+      $("calculateLixi").addEventListener("click", () => {
+        const people = Math.floor(Number($("lixiPeople").value));
+        const budget = Math.floor(Number($("lixiBudget").value));
+        if (!Number.isFinite(people) || people < 1 || people > 10000 || !Number.isFinite(budget) || budget < 0) {
+          $("lixiResult").textContent = "Vui lòng nhập số phong bao (1–10.000) và ngân sách hợp lệ.";
+          return;
+        }
+        const amount = Math.floor(budget / people);
+        $("lixiResult").textContent = "Mỗi phong bao khoảng " + new Intl.NumberFormat("vi-VN").format(amount) + " ₫ · Còn dư " + new Intl.NumberFormat("vi-VN").format(budget % people) + " ₫";
+      });
+      function roundedRect(ctx, x, y, width, height, radius) {
+        ctx.beginPath(); ctx.roundRect(x, y, width, height, radius);
+      }
+      $("downloadGreeting").addEventListener("click", () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1200; canvas.height = 630;
+        const ctx = canvas.getContext("2d");
+        const gradient = ctx.createLinearGradient(0, 0, 1200, 630);
+        gradient.addColorStop(0, "#ffe8ac"); gradient.addColorStop(.52, "#fff8e5"); gradient.addColorStop(1, "#f5ca79");
+        ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1200, 630);
+        ctx.strokeStyle = "#b92c2c"; ctx.lineWidth = 12; roundedRect(ctx, 32, 32, 1136, 566, 36); ctx.stroke();
+        ctx.strokeStyle = "#daa83d"; ctx.lineWidth = 3; roundedRect(ctx, 52, 52, 1096, 526, 27); ctx.stroke();
+        ctx.textAlign = "center"; ctx.fillStyle = "#c52b2e";
+        ctx.font = "700 36px 'Be Vietnam Pro', sans-serif"; ctx.fillText("CHÚC MỪNG NĂM MỚI", 600, 170);
+        ctx.fillStyle = "#a8762c"; ctx.font = "700 25px 'Be Vietnam Pro', sans-serif"; ctx.fillText("ĐINH MÙI · 2027", 600, 220);
+        ctx.fillStyle = "#a51f27"; ctx.font = "600 51px 'Dancing Script', cursive";
+        const text = $("greetingInput").value.trim() || "An khang thịnh vượng · Vạn sự như ý";
+        let lines = [text];
+        if (text.length > 35) lines = [text.slice(0, 35), text.slice(35)];
+        lines.forEach((line, index) => ctx.fillText(line, 600, 320 + index * 64, 990));
+        ctx.font = "50px serif"; ctx.fillText("🌼  🧧  🌼", 600, 485);
+        ctx.fillStyle = "#876141"; ctx.font = "20px 'Be Vietnam Pro', sans-serif"; ctx.fillText("Bình an · Sum vầy · May mắn", 600, 535);
+        canvas.toBlob((blob) => {
+          if (!blob) { showToast("Không thể tạo ảnh lúc này. Vui lòng thử lại."); return; }
+          const imageUrl = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.download = "loi-chuc-tet-dinh-mui-2027.png";
+          link.href = imageUrl;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(imageUrl), 1000);
+          showToast("Thiệp xuân đã được tải về.");
+        }, "image/png");
+      });
+
+      const toast = $("toast");
+      let toastTimeout;
+      function showToast(message) {
+        toast.textContent = message; toast.classList.add("show");
+        window.clearTimeout(toastTimeout); toastTimeout = window.setTimeout(() => toast.classList.remove("show"), 2400);
+      }
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const petalCanvas = $("petals");
+      const petalContext = petalCanvas.getContext("2d");
+      const petals = [];
+      function resizePetals() {
+        const rect = $("home").getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        petalCanvas.width = Math.floor(rect.width * ratio); petalCanvas.height = Math.floor(rect.height * ratio);
+        petalCanvas.style.width = rect.width + "px"; petalCanvas.style.height = rect.height + "px";
+        petalContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+      function makePetal(width, height, randomY) {
+        return { x: Math.random() * width, y: randomY ? Math.random() * height : -15, size: 3 + Math.random() * 5, speed: .5 + Math.random() * 1.1, drift: Math.random() * 1.4 - .7, phase: Math.random() * 7, rotation: Math.random() * 6, color: ["#ffd65e", "#ffe48a", "#f7bd4d", "#fff1bd"][Math.floor(Math.random() * 4)] };
+      }
+      function animatePetals() {
+        const rect = $("home").getBoundingClientRect();
+        const width = rect.width, height = rect.height;
+        if (!petals.length) for (let i = 0; i < Math.min(35, Math.floor(width / 24)); i++) petals.push(makePetal(width, height, true));
+        petalContext.clearRect(0, 0, width, height);
+        if (!reducedMotion) {
+          petals.forEach((petal) => {
+            petal.y += petal.speed; petal.x += petal.drift + Math.sin(petal.phase += .018) * .35; petal.rotation += .012;
+            if (petal.y > height + 12) Object.assign(petal, makePetal(width, height, false));
+            petalContext.save(); petalContext.translate(petal.x, petal.y); petalContext.rotate(petal.rotation);
+            petalContext.fillStyle = petal.color; petalContext.globalAlpha = .78;
+            petalContext.beginPath(); petalContext.ellipse(0, 0, petal.size, petal.size * .62, 0, 0, Math.PI * 2); petalContext.fill(); petalContext.restore();
+          });
+        }
+        window.requestAnimationFrame(animatePetals);
+      }
+      resizePetals();
+      window.addEventListener("resize", resizePetals);
+      animatePetals();
+
+      const fireworkCanvas = $("fireworkCanvas");
+      const fireworkContext = fireworkCanvas.getContext("2d");
+      const sparks = [];
+      function resizeFireworks() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        fireworkCanvas.width = Math.floor(window.innerWidth * ratio); fireworkCanvas.height = Math.floor(window.innerHeight * ratio);
+        fireworkContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+      function burst(x, y) {
+        const colors = ["#ffd65e", "#f15b45", "#fff2b0", "#f5a623", "#ee4c83", "#ffffff"];
+        for (let i = 0; i < 72; i++) {
+          const angle = Math.PI * 2 * i / 72;
+          const speed = 1.2 + Math.random() * 4.1;
+          sparks.push({ x: x, y: y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 48 + Math.random() * 24, maxLife: 72, size: 1.5 + Math.random() * 2.2, color: colors[Math.floor(Math.random() * colors.length)] });
+        }
+      }
+      function animateFireworks() {
+        fireworkContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let index = sparks.length - 1; index >= 0; index--) {
+          const spark = sparks[index];
+          spark.x += spark.vx; spark.y += spark.vy; spark.vy += .035; spark.vx *= .986; spark.life--;
+          if (spark.life <= 0) { sparks.splice(index, 1); continue; }
+          fireworkContext.globalAlpha = Math.min(1, spark.life / 18);
+          fireworkContext.fillStyle = spark.color; fireworkContext.shadowBlur = 10; fireworkContext.shadowColor = spark.color;
+          fireworkContext.beginPath(); fireworkContext.arc(spark.x, spark.y, spark.size, 0, Math.PI * 2); fireworkContext.fill();
+        }
+        fireworkContext.globalAlpha = 1; fireworkContext.shadowBlur = 0;
+        window.requestAnimationFrame(animateFireworks);
+      }
+      resizeFireworks();
+      window.addEventListener("resize", resizeFireworks);
+      animateFireworks();
+      $("fireworkButton").addEventListener("click", (event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        burst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        burst(window.innerWidth * (.35 + Math.random() * .3), window.innerHeight * (.22 + Math.random() * .24));
+        showToast("Chúc mừng năm mới! 🎆");
+      });
+
+      updateCountdown();
+      renderCalendar();
+      updateGameRecord();
+      $("calculateLixi").click();
+      window.setInterval(updateCountdown, 1000);
+    }());
+  </script>
+</body>
+</html>
