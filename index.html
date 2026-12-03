@@ -409,6 +409,23 @@
     }
     .firework-button:hover { transform: scale(1.08) rotate(-9deg); }
     .firework-canvas { position: fixed; z-index: 8; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .celebration-overlay {
+      position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 18px;
+      background: rgba(57, 14, 14, .58); backdrop-filter: blur(5px);
+    }
+    .celebration-overlay[hidden] { display: none; }
+    .celebration-card {
+      position: relative; width: min(390px, 100%); padding: 22px 18px 18px; border: 2px solid #edc65e;
+      border-radius: 22px; background: linear-gradient(145deg, #fffdf5, #fff0cf);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, .3); text-align: center;
+    }
+    .celebration-card h2 { margin: 0 28px 5px; color: #b51f29; font: 700 28px/1.2 "Dancing Script", cursive; }
+    .celebration-card p { margin: 0 0 12px; color: #76533c; font-size: 13px; font-weight: 700; }
+    .celebration-card .tenor-gif-embed { width: min(230px, 100%); min-height: 180px; margin: auto; }
+    .celebration-close {
+      position: absolute; top: 8px; right: 9px; width: 32px; height: 32px; border: 0; border-radius: 50%;
+      color: #8e2927; background: #f7e3bd; font-size: 20px; cursor: pointer;
+    }
     .toast { position: fixed; z-index: 12; left: 50%; bottom: 25px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: #6f2c24; color: white; padding: 11px 16px; border-radius: 99px; font-size: 12px; transition: .2s; box-shadow: var(--shadow); }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
     .page-footer { padding: 23px 0; background: #f5e5c7; color: #8b7058; text-align: center; font-size: 10px; }
@@ -583,7 +600,7 @@
                 <input id="titleCanChi" type="text" maxlength="48" required>
               </label>
               <label for="titleTargetDate">Ngày Mùng 1
-                <input id="titleTargetDate" type="date" min="2026-01-01" max="9999-12-31" required>
+                <input id="titleTargetDate" type="text" inputmode="numeric" placeholder="dd/mm/yyyy" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" maxlength="10" autocomplete="off" required>
               </label>
               <label for="titleTargetTime">Giờ (GMT+7)
                 <input id="titleTargetTime" type="time" step="60" required>
@@ -609,7 +626,7 @@
             <form class="target-form" id="countdownForm">
               <div class="target-fields">
                 <label for="targetDate">Ngày / tháng / năm
-                  <input id="targetDate" type="date" min="1900-01-01" max="9999-12-31" required>
+                  <input id="targetDate" type="text" inputmode="numeric" placeholder="dd/mm/yyyy" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" maxlength="10" autocomplete="off" required>
                 </label>
                 <label for="targetTime">Giờ (GMT+7)
                   <input id="targetTime" type="time" step="60" required>
@@ -914,6 +931,16 @@
   <footer class="page-footer">Chúc mừng năm mới <span id="footerTetTitle">Đinh Mùi 2027</span> · Mong một năm bình an, sung túc và nhiều niềm vui.</footer>
   <button class="firework-button" type="button" id="fireworkButton" aria-label="Bắn pháo hoa chúc mừng" title="Bắn pháo hoa">🎆</button>
   <canvas class="firework-canvas" id="fireworkCanvas" aria-hidden="true"></canvas>
+  <div class="celebration-overlay" id="celebrationOverlay" role="status" aria-live="polite" hidden>
+    <div class="celebration-card">
+      <button class="celebration-close" id="closeCelebration" type="button" aria-label="Đóng lời chúc">×</button>
+      <h2>Chúc Mừng Năm Mới!</h2>
+      <p>Pháo hoa rực rỡ, lân vàng đón xuân!</p>
+      <div class="tenor-gif-embed" data-postid="27433992" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+        <a href="https://tenor.com/view/puglie-pug-lion-dance-lunar-new-year-chinese-new-year-gif-27433992">🦁 🎊 Xem múa lân trên Tenor</a>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1010,6 +1037,7 @@
       }
       let countdownConfig = readCountdownConfig();
       let countdownTarget = countdownConfig.target;
+      let lastCelebratedTarget = null;
 
       function jdFromDate(day, month, year) {
         const a = Math.floor((14 - month) / 12);
@@ -1160,6 +1188,19 @@
       };
       function toKey(year, month, day) { return year + "-" + pad(month) + "-" + pad(day); }
       function displayDate(day, month, year) { return pad(day) + "/" + pad(month) + "/" + year; }
+      function parseDisplayDate(value) {
+        const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value.trim());
+        if (!match) return null;
+        const day = Number(match[1]), month = Number(match[2]), year = Number(match[3]);
+        const parsed = new Date(Date.UTC(year, month - 1, day));
+        if (year < 1900 || year > 9999 || parsed.getUTCFullYear() !== year ||
+            parsed.getUTCMonth() + 1 !== month || parsed.getUTCDate() !== day) return null;
+        return { day: day, month: month, year: year };
+      }
+      function normalizeDateInput(input) {
+        const parsed = parseDisplayDate(input.value);
+        if (parsed) input.value = displayDate(parsed.day, parsed.month, parsed.year);
+      }
       function formatLunar(lunar) { return pad(lunar[0]) + "/" + pad(lunar[1]) + "/" + lunar[2] + (lunar[3] ? " (nhuận)" : ""); }
       function targetInVietnam(timestamp) {
         const date = new Date(timestamp + TIME_ZONE * 3600000);
@@ -1189,15 +1230,16 @@
         $("countdown").setAttribute("aria-label", "Đếm ngược đến " + eventName);
         $("targetLine").textContent = "📅 Tết Nguyên Đán: " +
           displayDate(target.day, target.month, target.year) + " · " + pad(target.hour) + ":" + pad(target.minute) + " (GMT+7)";
-        $("targetDate").value = target.year + "-" + pad(target.month) + "-" + pad(target.day);
+        $("targetDate").value = displayDate(target.day, target.month, target.year);
         $("targetTime").value = pad(target.hour) + ":" + pad(target.minute);
         $("titleYear").value = countdownConfig.year;
         $("titleCanChi").value = countdownConfig.canChi;
-        $("titleTargetDate").value = target.year + "-" + pad(target.month) + "-" + pad(target.day);
+        $("titleTargetDate").value = displayDate(target.day, target.month, target.year);
         $("titleTargetTime").value = pad(target.hour) + ":" + pad(target.minute);
       }
       function updateCountdown() {
         const now = Date.now();
+        if (now >= countdownTarget) celebrateCountdown(countdownTarget);
         if (countdownConfig.mode === "auto") {
           const nextTet = nextAutomaticTet(now);
           if (nextTet.year !== countdownConfig.year || nextTet.target !== countdownTarget) {
@@ -1237,11 +1279,10 @@
         const dateValue = $(dateId).value;
         const timeValue = $(timeId).value;
         if (!dateValue || !timeValue) return null;
-        const dateParts = dateValue.split("-").map(Number);
+        const date = parseDisplayDate(dateValue);
         const timeParts = timeValue.split(":").map(Number);
-        if (dateParts.length !== 3 || timeParts.length < 2 || dateParts.some((value) => !Number.isInteger(value)) ||
-            timeParts.slice(0, 2).some((value) => !Number.isInteger(value))) return null;
-        const [year, month, day] = dateParts;
+        if (!date || timeParts.length < 2 || timeParts.slice(0, 2).some((value) => !Number.isInteger(value))) return null;
+        const { year, month, day } = date;
         const [hour, minute] = timeParts;
         const validationDate = new Date(Date.UTC(year, month - 1, day));
         if (validationDate.getUTCFullYear() !== year || validationDate.getUTCMonth() + 1 !== month ||
@@ -1251,6 +1292,9 @@
       function getCountdownTargetFromForm() {
         return getTargetFromInputs("targetDate", "targetTime");
       }
+      ["targetDate", "titleTargetDate"].forEach((id) => {
+        $(id).addEventListener("blur", (event) => normalizeDateInput(event.currentTarget));
+      });
       const countdownEditor = $("countdownEditor");
       const countdownEditorTrigger = $("toggleCountdownEditor");
       const countdownPopover = $("countdownPopover");
@@ -1331,7 +1375,9 @@
         const suggestion = getTetInfo(year);
         if (!titleCanChiManuallyEdited) $("titleCanChi").value = suggestion.canChi;
         if (!titleDateManuallyEdited) {
-          $("titleTargetDate").value = suggestion.date;
+          $("titleTargetDate").value = displayDate(
+            Number(suggestion.date.slice(8, 10)), Number(suggestion.date.slice(5, 7)), Number(suggestion.date.slice(0, 4))
+          );
           $("titleTargetTime").value = "00:00";
         }
       });
@@ -2256,6 +2302,52 @@
         fireworkContext.globalAlpha = 1; fireworkContext.shadowBlur = 0;
         window.requestAnimationFrame(animateFireworks);
       }
+      const celebrationOverlay = $("celebrationOverlay");
+      let celebrationTimeout = 0;
+      let tenorEmbedRequested = false;
+      function loadTenorEmbed() {
+        if (tenorEmbedRequested) return;
+        tenorEmbedRequested = true;
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://tenor.com/embed.js";
+        script.onerror = () => console.warn("Không tải được GIF múa lân từ Tenor.");
+        document.body.appendChild(script);
+      }
+      function celebrateCountdown(target) {
+        if (lastCelebratedTarget === target) return;
+        const celebrationKey = "saptet-last-celebrated-target-v1";
+        try {
+          if (localStorage.getItem(celebrationKey) === String(target)) {
+            lastCelebratedTarget = target;
+            return;
+          }
+        } catch (error) {
+          console.warn("Không kiểm tra được trạng thái pháo hoa đã lưu:", error);
+        }
+        lastCelebratedTarget = target;
+        try {
+          localStorage.setItem(celebrationKey, String(target));
+        } catch (error) {
+          console.warn("Không lưu được trạng thái pháo hoa:", error);
+        }
+        celebrationOverlay.hidden = false;
+        loadTenorEmbed();
+        window.clearTimeout(celebrationTimeout);
+        celebrationTimeout = window.setTimeout(() => { celebrationOverlay.hidden = true; }, 15000);
+        const burstSequence = (index) => {
+          const x = window.innerWidth * (.2 + Math.random() * .6);
+          const y = window.innerHeight * (.16 + Math.random() * .35);
+          burst(x, y);
+          if (index < 5) window.setTimeout(() => burstSequence(index + 1), 650);
+        };
+        burstSequence(0);
+        showToast("Chúc mừng năm mới! Pháo hoa và múa lân đón xuân 🎆");
+      }
+      $("closeCelebration").addEventListener("click", () => {
+        window.clearTimeout(celebrationTimeout);
+        celebrationOverlay.hidden = true;
+      });
       resizeFireworks();
       window.addEventListener("resize", resizeFireworks);
       animateFireworks();
@@ -2266,6 +2358,13 @@
         showToast("Chúc mừng năm mới! 🎆");
       });
 
+      const nowForCelebration = Date.now();
+      const currentVNDate = todayVN();
+      const currentYearTet = getTetInfo(currentVNDate.year);
+      if (countdownConfig.mode === "auto" && countdownConfig.year !== currentVNDate.year &&
+          nowForCelebration >= currentYearTet.target && nowForCelebration - currentYearTet.target < 86400000) {
+        celebrateCountdown(currentYearTet.target);
+      }
       updateCountdown();
       renderCalendar();
       updateGameRecord();
