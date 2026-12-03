@@ -421,7 +421,10 @@
     }
     .celebration-card h2 { margin: 0 28px 5px; color: #b51f29; font: 700 28px/1.2 "Dancing Script", cursive; }
     .celebration-card p { margin: 0 0 12px; color: #76533c; font-size: 13px; font-weight: 700; }
-    .celebration-card .tenor-gif-embed { width: min(230px, 100%); min-height: 180px; margin: auto; }
+    .celebration-gif {
+      display: block; width: min(350px, 100%); max-height: 230px; height: auto; margin: 12px auto 0;
+      border-radius: 12px; object-fit: contain;
+    }
     .celebration-close {
       position: absolute; top: 8px; right: 9px; width: 32px; height: 32px; border: 0; border-radius: 50%;
       color: #8e2927; background: #f7e3bd; font-size: 20px; cursor: pointer;
@@ -936,9 +939,7 @@
       <button class="celebration-close" id="closeCelebration" type="button" aria-label="Đóng lời chúc">×</button>
       <h2>Chúc Mừng Năm Mới!</h2>
       <p>Pháo hoa rực rỡ, lân vàng đón xuân!</p>
-      <div class="tenor-gif-embed" data-postid="27433992" data-share-method="host" data-aspect-ratio="1" data-width="100%">
-        <a href="https://tenor.com/view/puglie-pug-lion-dance-lunar-new-year-chinese-new-year-gif-27433992">Puglie Lion Dance GIF</a>from <a href="https://tenor.com/search/puglie-gifs">Puglie GIFs</a>
-      </div>
+      <img class="celebration-gif" src="New%20Year%20Celebration%20GIF%20by%20NRG%20Esports%20%26%20SF%20Shock.gif" alt="Múa lân chúc mừng năm mới">
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2304,16 +2305,6 @@
       }
       const celebrationOverlay = $("celebrationOverlay");
       let celebrationTimeout = 0;
-      let tenorEmbedRequested = false;
-      function loadTenorEmbed() {
-        if (tenorEmbedRequested) return;
-        tenorEmbedRequested = true;
-        const script = document.createElement("script");
-        script.async = true;
-        script.src = "https://tenor.com/embed.js";
-        script.onerror = () => console.warn("Không tải được GIF múa lân từ Tenor.");
-        document.body.appendChild(script);
-      }
       function celebrateCountdown(target) {
         if (lastCelebratedTarget === target) return;
         const celebrationKey = "saptet-last-celebrated-target-v1";
@@ -2332,7 +2323,6 @@
           console.warn("Không lưu được trạng thái pháo hoa:", error);
         }
         celebrationOverlay.hidden = false;
-        loadTenorEmbed();
         window.clearTimeout(celebrationTimeout);
         celebrationTimeout = window.setTimeout(() => { celebrationOverlay.hidden = true; }, 15000);
         const burstSequence = (index) => {
