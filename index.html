@@ -74,6 +74,19 @@
     .hero-title .year { color: #dc342a; }
     .season-ribbon { display: flex; align-items: center; gap: 10px; color: #b8862c; font-size: 11px; letter-spacing: .16em; font-weight: 700; text-transform: uppercase; margin: 6px 0 15px; }
     .season-ribbon:before, .season-ribbon:after { content: ""; width: 32px; height: 1px; background: #d6aa59; }
+    .title-config { position: relative; z-index: 6; margin: -7px 0 13px; }
+    .title-config-trigger {
+      min-height: 32px; padding: 0 12px; border: 1px solid rgba(193, 145, 62, .68); border-radius: 999px;
+      color: #76512c; background: rgba(255, 250, 235, .88); box-shadow: 0 3px 10px rgba(100, 57, 25, .1);
+      font-size: 10px; font-weight: 700;
+    }
+    .title-config-trigger:hover, .title-config-trigger[aria-expanded="true"] { color: #9d2026; background: #fff3dc; }
+    .title-popover { width: min(390px, calc(100vw - 32px)); }
+    .title-fields { grid-template-columns: 1fr 1.3fr; }
+    .title-fields label:nth-child(3), .title-fields label:nth-child(4) { grid-column: span 1; }
+    .title-mode-actions { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; }
+    .title-mode-actions button { min-height: 32px; padding: 0 11px; border: 1px solid #dbb977; border-radius: 8px; color: #8e2927; background: #fffaf0; font-size: 10px; font-weight: 700; }
+    .title-mode-actions button[type="submit"] { border-color: #b7262b; color: white; background: #b7262b; }
     .date-card {
       position: relative; z-index: 4; width: min(650px, 100%); padding: 19px 24px 17px; border: 1px solid #e9cd8e; border-radius: 17px;
       background: rgba(255,253,246,.88); box-shadow: 0 8px 26px rgba(145,91,36,.12); backdrop-filter: blur(8px);
@@ -432,6 +445,8 @@
       .hero-script { font-size: clamp(25px, 6vw, 34px); }
       .hero-title { font-size: clamp(51px, 12vw, 75px); margin-bottom: 7px; }
       .season-ribbon { margin: 4px 0 12px; font-size: 9px; }
+      .title-config { margin: -5px 0 11px; }
+      .title-config-trigger { min-height: 34px; }
       .date-card { padding: 15px 13px; }
       .date-card h2 { font-size: 12px; }
       .date-card p { font-size: 11px; }
@@ -554,8 +569,35 @@
     <canvas class="petal-canvas" id="petals" aria-hidden="true"></canvas>
     <div class="hero">
       <p class="hero-script">Còn bao nhiêu ngày nữa đến</p>
-      <h1 class="hero-title">Tết <span class="year">2027</span>?</h1>
-      <div class="season-ribbon">Xuân Đinh Mùi · 2027</div>
+      <h1 class="hero-title">Tết <span class="year" id="tetDisplayYear">2027</span>?</h1>
+      <div class="season-ribbon" id="tetCanChi">Xuân Đinh Mùi · 2027</div>
+      <div class="title-config" id="titleConfig">
+        <button class="title-config-trigger" id="toggleTitleConfig" type="button" aria-expanded="false" aria-controls="titleConfigPopover" aria-haspopup="dialog">✏️ Sửa tiêu đề / mốc Tết</button>
+        <div class="target-popover title-popover" id="titleConfigPopover" role="dialog" aria-label="Cấu hình tiêu đề và mốc Tết" hidden>
+          <form class="target-form" id="titleConfigForm">
+            <div class="target-fields title-fields">
+              <label for="titleYear">Năm Tết
+                <input id="titleYear" type="number" min="2026" max="9999" step="1" required>
+              </label>
+              <label for="titleCanChi">Can Chi hiển thị
+                <input id="titleCanChi" type="text" maxlength="48" required>
+              </label>
+              <label for="titleTargetDate">Ngày Mùng 1
+                <input id="titleTargetDate" type="date" min="2026-01-01" max="9999-12-31" required>
+              </label>
+              <label for="titleTargetTime">Giờ (GMT+7)
+                <input id="titleTargetTime" type="time" step="60" required>
+              </label>
+            </div>
+            <p class="target-status" id="titleConfigStatus" aria-live="polite">Ngày Tết được gợi ý tự động; bạn có thể chỉnh riêng Can Chi, ngày và giờ.</p>
+            <div class="title-mode-actions">
+              <button type="submit">Lưu tiêu đề &amp; mốc</button>
+              <button type="button" id="advanceTetYear">Sang Tết năm tiếp theo</button>
+              <button type="button" id="useAutomaticTet">Tự động theo năm hiện tại</button>
+            </div>
+          </form>
+        </div>
+      </div>
       <div class="date-card">
         <h2 id="countdownHeading">Đếm ngược Tết Nguyên Đán Đinh Mùi</h2>
         <p id="targetLine">📅 Tết Nguyên Đán: 06/02/2027 · 00:00 (GMT+7)</p>
@@ -576,7 +618,7 @@
               <p class="target-status" id="targetStatus" aria-live="polite">Thời gian được tính theo múi giờ Việt Nam (Asia/Ho_Chi_Minh).</p>
               <div class="target-actions">
                 <button type="submit">Áp dụng thời gian</button>
-                <button type="button" id="resetCountdown">Đặt lại Tết 2027</button>
+                <button type="button" id="resetCountdown">Tự động theo năm Tết</button>
               </div>
             </form>
           </div>
@@ -869,7 +911,7 @@
       </div>
     </section>
   </div>
-  <footer class="page-footer">Chúc mừng năm mới Đinh Mùi 2027 · Mong một năm bình an, sung túc và nhiều niềm vui.</footer>
+  <footer class="page-footer">Chúc mừng năm mới <span id="footerTetTitle">Đinh Mùi 2027</span> · Mong một năm bình an, sung túc và nhiều niềm vui.</footer>
   <button class="firework-button" type="button" id="fireworkButton" aria-label="Bắn pháo hoa chúc mừng" title="Bắn pháo hoa">🎆</button>
   <canvas class="firework-canvas" id="fireworkCanvas" aria-hidden="true"></canvas>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -879,20 +921,23 @@
       "use strict";
 
       const TIME_ZONE = 7;
-      const TET_TARGET = Date.UTC(2027, 1, 5, 17, 0, 0);
       const COUNTDOWN_STORAGE_KEY = "saptet-countdown-target-v1";
+      const TET_SOLAR_DATES = {
+        2026: "2026-02-17",
+        2027: "2027-02-06",
+        2028: "2028-01-26",
+        2029: "2029-02-13",
+        2030: "2030-02-03",
+        2031: "2031-01-23",
+        2032: "2032-02-11",
+        2033: "2033-01-31",
+        2034: "2034-02-19",
+        2035: "2035-02-08"
+      };
+      const TET_CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+      const TET_CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
       const $ = (id) => document.getElementById(id);
       const pad = (value) => String(value).padStart(2, "0");
-      function readCountdownTarget() {
-        try {
-          const stored = Number(localStorage.getItem(COUNTDOWN_STORAGE_KEY));
-          return Number.isFinite(stored) && stored > 0 ? stored : TET_TARGET;
-        } catch (error) {
-          console.warn("Không đọc được mốc đếm ngược đã lưu:", error);
-          return TET_TARGET;
-        }
-      }
-      let countdownTarget = readCountdownTarget();
       const todayVN = () => {
         const parts = new Intl.DateTimeFormat("en-CA", {
           timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit"
@@ -901,6 +946,70 @@
         parts.forEach((part) => { values[part.type] = Number(part.value); });
         return { day: values.day, month: values.month, year: values.year };
       };
+      function tetCanChi(year) {
+        return TET_CAN[(year + 6) % 10] + " " + TET_CHI[(year + 8) % 12];
+      }
+      const tetInfoCache = Object.create(null);
+      function getTetInfo(year) {
+        if (tetInfoCache[year]) return tetInfoCache[year];
+        let solarDate = TET_SOLAR_DATES[year];
+        if (!solarDate) {
+          for (let month = 1; month <= 2 && !solarDate; month++) {
+            const firstDay = month === 1 ? 20 : 1;
+            const lastDay = month === 1 ? 31 : 29;
+            for (let day = firstDay; day <= lastDay; day++) {
+              const lunar = solarToLunar(day, month, year);
+              if (lunar[0] === 1 && lunar[1] === 1 && lunar[2] === year) {
+                solarDate = toKey(year, month, day);
+                break;
+              }
+            }
+          }
+        }
+        if (!solarDate) throw new RangeError("Không tính được ngày Mùng 1 Tết năm " + year + ".");
+        const [solarYear, month, day] = solarDate.split("-").map(Number);
+        tetInfoCache[year] = {
+          year: solarYear,
+          canChi: tetCanChi(solarYear),
+          date: solarDate,
+          target: Date.UTC(solarYear, month - 1, day, -TIME_ZONE)
+        };
+        return tetInfoCache[year];
+      }
+      function nextAutomaticTet(now) {
+        const currentYear = todayVN().year;
+        const currentTet = getTetInfo(currentYear);
+        return now < currentTet.target ? currentTet : getTetInfo(currentYear + 1);
+      }
+      function newAutomaticConfig(now) {
+        const tet = nextAutomaticTet(now);
+        return { mode: "auto", year: tet.year, canChi: tet.canChi, target: tet.target };
+      }
+      function readCountdownConfig() {
+        try {
+          const stored = localStorage.getItem(COUNTDOWN_STORAGE_KEY);
+          if (stored) {
+            const config = JSON.parse(stored);
+            if (config && config.mode === "auto") return newAutomaticConfig(Date.now());
+            if (config && config.mode === "custom" && Number.isInteger(config.year) &&
+                config.year >= 2026 && config.year <= 9999 && typeof config.canChi === "string" &&
+                config.canChi.trim() && Number.isFinite(config.target) && config.target > 0) {
+              return { mode: "custom", year: config.year, canChi: config.canChi.trim(), target: config.target };
+            }
+            const legacyTarget = Number(stored);
+            if (Number.isFinite(legacyTarget) && legacyTarget > 0) {
+              const target = targetInVietnam(legacyTarget);
+              return { mode: "custom", year: target.year, canChi: tetCanChi(target.year), target: legacyTarget };
+            }
+            console.warn("Cấu hình mốc Tết đã lưu không hợp lệ.");
+          }
+        } catch (error) {
+          console.warn("Không đọc được cấu hình mốc Tết đã lưu:", error);
+        }
+        return newAutomaticConfig(Date.now());
+      }
+      let countdownConfig = readCountdownConfig();
+      let countdownTarget = countdownConfig.target;
 
       function jdFromDate(day, month, year) {
         const a = Math.floor((14 - month) / 12);
@@ -1059,18 +1168,47 @@
           hour: date.getUTCHours(), minute: date.getUTCMinutes()
         };
       }
+      function saveCountdownConfig() {
+        try {
+          localStorage.setItem(COUNTDOWN_STORAGE_KEY, JSON.stringify(countdownConfig));
+          return true;
+        } catch (error) {
+          console.error("Không lưu được cấu hình đếm ngược:", error);
+          return false;
+        }
+      }
       function renderCountdownTarget() {
         const target = targetInVietnam(countdownTarget);
-        const isTetTarget = countdownTarget === TET_TARGET;
-        $("countdownHeading").textContent = isTetTarget ? "Đếm ngược Tết Nguyên Đán Đinh Mùi" : "Đếm ngược đến thời điểm bạn chọn";
-        $("countdown").setAttribute("aria-label", isTetTarget ? "Đếm ngược đến Tết 2027" : "Đếm ngược đến thời điểm bạn chọn");
-        $("targetLine").textContent = "📅 " + (isTetTarget ? "Tết Nguyên Đán: " : "Mốc đếm ngược: ") +
+        const eventName = "Tết Nguyên Đán " + countdownConfig.canChi + " " + countdownConfig.year;
+        $("tetDisplayYear").textContent = countdownConfig.year;
+        $("tetCanChi").textContent = "Xuân " + countdownConfig.canChi + " · " + countdownConfig.year;
+        $("home").setAttribute("aria-label", "Đếm ngược Tết Nguyên Đán " + countdownConfig.canChi + " " + countdownConfig.year);
+        $("footerTetTitle").textContent = countdownConfig.canChi + " " + countdownConfig.year;
+        document.title = "Sắp Tết " + countdownConfig.year + " — Đếm ngược Tết " + countdownConfig.canChi;
+        $("countdownHeading").textContent = "Đếm ngược " + eventName;
+        $("countdown").setAttribute("aria-label", "Đếm ngược đến " + eventName);
+        $("targetLine").textContent = "📅 Tết Nguyên Đán: " +
           displayDate(target.day, target.month, target.year) + " · " + pad(target.hour) + ":" + pad(target.minute) + " (GMT+7)";
         $("targetDate").value = target.year + "-" + pad(target.month) + "-" + pad(target.day);
         $("targetTime").value = pad(target.hour) + ":" + pad(target.minute);
+        $("titleYear").value = countdownConfig.year;
+        $("titleCanChi").value = countdownConfig.canChi;
+        $("titleTargetDate").value = target.year + "-" + pad(target.month) + "-" + pad(target.day);
+        $("titleTargetTime").value = pad(target.hour) + ":" + pad(target.minute);
       }
       function updateCountdown() {
         const now = Date.now();
+        if (countdownConfig.mode === "auto") {
+          const nextTet = nextAutomaticTet(now);
+          if (nextTet.year !== countdownConfig.year || nextTet.target !== countdownTarget) {
+            countdownConfig = { mode: "auto", year: nextTet.year, canChi: nextTet.canChi, target: nextTet.target };
+            countdownTarget = nextTet.target;
+            renderCountdownTarget();
+            saveCountdownConfig();
+          }
+        } else {
+          countdownTarget = countdownConfig.target;
+        }
         const distance = Math.max(0, countdownTarget - now);
         const seconds = Math.ceil(distance / 1000);
         $("days").textContent = String(Math.floor(seconds / 86400));
@@ -1086,18 +1224,18 @@
         const target = targetInVietnam(countdownTarget);
         const targetMidnight = Date.UTC(target.year, target.month - 1, target.day);
         const daysLeft = Math.max(0, Math.round((targetMidnight - todayMidnight) / 86400000));
-        const isTetTarget = countdownTarget === TET_TARGET;
+        const eventName = "Tết Nguyên Đán " + countdownConfig.year;
         $("daysLine").textContent = distance === 0
-          ? (isTetTarget ? "Chúc mừng năm mới Đinh Mùi 2027!" : "Thời điểm bạn chọn đã đến!")
+          ? "Chúc mừng năm mới " + countdownConfig.canChi + " " + countdownConfig.year + "!"
           : daysLeft === 0
-            ? (isTetTarget ? "Hôm nay là Tết Nguyên Đán 2027!" : "Mốc đếm ngược là hôm nay!")
-            : "Hôm nay còn " + daysLeft + " ngày nữa đến " + (isTetTarget ? "Tết Nguyên Đán 2027" : "mốc bạn đã chọn");
+            ? "Hôm nay là " + eventName + "!"
+            : "Hôm nay còn " + daysLeft + " ngày nữa đến " + eventName;
         $("lunarTodayPill").textContent = "Âm lịch hôm nay · " + formatLunar(lunar);
         $("todayPill").textContent = "🌼 " + weekday + " · " + displayDate(today.day, today.month, today.year);
       }
-      function getCountdownTargetFromForm() {
-        const dateValue = $("targetDate").value;
-        const timeValue = $("targetTime").value;
+      function getTargetFromInputs(dateId, timeId) {
+        const dateValue = $(dateId).value;
+        const timeValue = $(timeId).value;
         if (!dateValue || !timeValue) return null;
         const dateParts = dateValue.split("-").map(Number);
         const timeParts = timeValue.split(":").map(Number);
@@ -1109,6 +1247,9 @@
         if (validationDate.getUTCFullYear() !== year || validationDate.getUTCMonth() + 1 !== month ||
             validationDate.getUTCDate() !== day || hour > 23 || minute > 59) return null;
         return Date.UTC(year, month - 1, day, hour - TIME_ZONE, minute);
+      }
+      function getCountdownTargetFromForm() {
+        return getTargetFromInputs("targetDate", "targetTime");
       }
       const countdownEditor = $("countdownEditor");
       const countdownEditorTrigger = $("toggleCountdownEditor");
@@ -1140,25 +1281,120 @@
           return;
         }
         countdownTarget = nextTarget;
-        let saved = true;
-        try { localStorage.setItem(COUNTDOWN_STORAGE_KEY, String(countdownTarget)); }
-        catch (error) { saved = false; console.error("Không lưu được mốc đếm ngược:", error); }
+        const target = targetInVietnam(countdownTarget);
+        countdownConfig = {
+          mode: "custom",
+          year: target.year,
+          canChi: tetCanChi(target.year),
+          target: countdownTarget
+        };
+        const saved = saveCountdownConfig();
         renderCountdownTarget();
         updateCountdown();
-        const target = targetInVietnam(countdownTarget);
         $("targetStatus").textContent = "Đã cập nhật đến " + displayDate(target.day, target.month, target.year) +
           " lúc " + pad(target.hour) + ":" + pad(target.minute) + " (GMT+7)." +
           (saved ? "" : " Bộ đếm chưa được lưu trên trình duyệt.");
       });
       $("resetCountdown").addEventListener("click", () => {
-        countdownTarget = TET_TARGET;
-        let resetSaved = true;
-        try { localStorage.removeItem(COUNTDOWN_STORAGE_KEY); }
-        catch (error) { resetSaved = false; console.error("Không xóa được mốc đếm ngược đã lưu:", error); }
+        countdownConfig = newAutomaticConfig(Date.now());
+        countdownTarget = countdownConfig.target;
+        const resetSaved = saveCountdownConfig();
         renderCountdownTarget();
         updateCountdown();
-        $("targetStatus").textContent = resetSaved ? "Đã đặt lại về Tết 06/02/2027 lúc 00:00 (GMT+7)." :
-          "Đã đặt lại trong phiên này nhưng không xóa được mốc đã lưu.";
+        $("targetStatus").textContent = resetSaved ? "Đã bật tự động theo năm Tết sắp tới." :
+          "Đã bật tự động trong phiên này nhưng không lưu được cài đặt.";
+      });
+      const titleConfig = $("titleConfig");
+      const titleConfigTrigger = $("toggleTitleConfig");
+      const titleConfigPopover = $("titleConfigPopover");
+      let titleDateManuallyEdited = false;
+      let titleCanChiManuallyEdited = false;
+      function setTitleConfigOpen(isOpen, restoreFocus) {
+        titleConfigPopover.hidden = !isOpen;
+        titleConfigTrigger.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) {
+          titleDateManuallyEdited = false;
+          titleCanChiManuallyEdited = false;
+          renderCountdownTarget();
+          $("titleConfigStatus").textContent = "Năm mới sẽ gợi ý Can Chi và ngày Mùng 1; bạn có thể sửa riêng từng mục.";
+          $("titleYear").focus({ preventScroll: true });
+        } else if (restoreFocus) {
+          titleConfigTrigger.focus();
+        }
+      }
+      titleConfigTrigger.addEventListener("click", () => {
+        setTitleConfigOpen(titleConfigPopover.hidden, false);
+      });
+      $("titleYear").addEventListener("input", () => {
+        const year = Number($("titleYear").value);
+        if (!Number.isInteger(year) || year < 2026 || year > 9999) return;
+        const suggestion = getTetInfo(year);
+        if (!titleCanChiManuallyEdited) $("titleCanChi").value = suggestion.canChi;
+        if (!titleDateManuallyEdited) {
+          $("titleTargetDate").value = suggestion.date;
+          $("titleTargetTime").value = "00:00";
+        }
+      });
+      $("titleCanChi").addEventListener("input", () => { titleCanChiManuallyEdited = true; });
+      $("titleTargetDate").addEventListener("input", () => { titleDateManuallyEdited = true; });
+      $("titleTargetTime").addEventListener("input", () => { titleDateManuallyEdited = true; });
+      $("titleConfigForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const year = Number($("titleYear").value);
+        const canChi = $("titleCanChi").value.trim();
+        const target = getTargetFromInputs("titleTargetDate", "titleTargetTime");
+        if (!Number.isInteger(year) || year < 2026 || year > 9999 || !canChi || !Number.isFinite(target)) {
+          $("titleConfigStatus").textContent = "Vui lòng kiểm tra năm, Can Chi, ngày và giờ đã nhập.";
+          return;
+        }
+        if (target <= Date.now()) {
+          $("titleConfigStatus").textContent = "Mốc Tết cần nằm trong tương lai. Hãy chọn lại ngày hoặc bật chế độ tự động.";
+          return;
+        }
+        countdownConfig = { mode: "custom", year: year, canChi: canChi, target: target };
+        countdownTarget = target;
+        const saved = saveCountdownConfig();
+        renderCountdownTarget();
+        updateCountdown();
+        $("titleConfigStatus").textContent = saved
+          ? "Đã lưu tiêu đề và mốc Tết trên trình duyệt."
+          : "Đã áp dụng trong phiên này nhưng không lưu được cài đặt.";
+      });
+      $("useAutomaticTet").addEventListener("click", () => {
+        countdownConfig = newAutomaticConfig(Date.now());
+        countdownTarget = countdownConfig.target;
+        const saved = saveCountdownConfig();
+        renderCountdownTarget();
+        updateCountdown();
+        $("titleConfigStatus").textContent = saved
+          ? "Đã bật tự động theo Tết sắp tới; năm sẽ tự chuyển sau giao thừa."
+          : "Đã bật tự động trong phiên này nhưng không lưu được cài đặt.";
+      });
+      $("advanceTetYear").addEventListener("click", () => {
+        if (countdownConfig.year >= 9999) {
+          $("titleConfigStatus").textContent = "Không thể chọn năm Tết tiếp theo sau năm 9999.";
+          return;
+        }
+        const nextTet = getTetInfo(countdownConfig.year + 1);
+        countdownConfig = {
+          mode: "custom",
+          year: nextTet.year,
+          canChi: nextTet.canChi,
+          target: nextTet.target
+        };
+        countdownTarget = nextTet.target;
+        const saved = saveCountdownConfig();
+        renderCountdownTarget();
+        updateCountdown();
+        $("titleConfigStatus").textContent = saved
+          ? "Đã chuyển tới Tết " + nextTet.canChi + " " + nextTet.year + "."
+          : "Đã chuyển năm trong phiên này nhưng không lưu được cài đặt.";
+      });
+      document.addEventListener("click", (event) => {
+        if (!titleConfigPopover.hidden && !titleConfig.contains(event.target)) setTitleConfigOpen(false, false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !titleConfigPopover.hidden) setTitleConfigOpen(false, true);
       });
       renderCountdownTarget();
 
